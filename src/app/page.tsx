@@ -3,8 +3,6 @@ import keystaticConfig from '../../keystatic.config';
 import RakitWorksClient from '@/components/RakitWorksClient';
 import type { ProjectItem, SiteSettings, TeamMember } from '@/types/content';
 
-export const dynamic = 'force-dynamic';
-
 const reader = createReader(process.cwd(), keystaticConfig);
 
 const FALLBACK_SITE: SiteSettings = {
