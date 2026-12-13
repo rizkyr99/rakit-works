@@ -1,0 +1,9 @@
+services:
+  rakit-works:
+    build: .
+    container_name: rakit-works-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local

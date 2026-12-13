@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAFAFA;
+    color: #111111;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.display-hero {
+  font-size: clamp(3.1rem, 11vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.display-contact {
+  font-size: clamp(2.85rem, 8.5vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.display-footer {
+  font-size: clamp(2.6rem, 11.4vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}

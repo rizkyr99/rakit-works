@@ -1,0 +1,42 @@
+{
+  "name": "Sora Arsitektur",
+  "order": "03",
+  "client": "Sora Studio Jakarta",
+  "category": "Brand & Web",
+  "year": "2025",
+  "scopeIndex": 1,
+  "summaryEn": "Swiss-grid typographic identity and fast editorial archive for an independent architectural studio.",
+  "summaryId": "Identitas tipografi grid Swiss dan arsip editorial cepat untuk biro arsitektur independen.",
+  "scopeEn": "Visual Identity, Editorial Web Architecture, CMS Setup",
+  "scopeId": "Identitas Visual, Arsitektur Web Editorial, Integrasi CMS",
+  "stack": "Next.js, MDX, Tailwind CSS, Edge CDN",
+  "outcomeEn": "Achieved 100/100 Core Web Vitals and increased qualified studio project inquiries by 2.4x.",
+  "outcomeId": "Meraih skor 100/100 Core Web Vitals dan menaikkan permintaan proyek terverifikasi sebesar 2,4x.",
+  "challengeEn": "Sora Arsitektur had a decade of residential and civic work trapped in heavy PDF monographs and a sluggish template website that buried their structural precision.",
+  "challengeId": "Sora Arsitektur memiliki satu dekade karya hunian dan ruang publik yang tersimpan di PDF berat serta situs lama yang lambat sehingga ketajaman struktur desain mereka tidak tersampaikan.",
+  "approachEn": "We translated their architectural drafting language directly to the web: strict modular grid lines, disciplined typographic hierarchy, and an ultra-fast MDX archive that lets their drawings and project specs speak without animation clutter.",
+  "approachId": "Kami menerjemahkan disiplin gambar kerja arsitektur langsung ke web: garis grid modular yang tegas, hierarki tipografi presisi, dan arsip MDX super cepat agar karya dan spesifikasi proyek tampil jernih tanpa hiasan berlebih.",
+  "metrics": [
+    { "value": "100/100", "labelEn": "Core Web Vitals score", "labelId": "Skor Core Web Vitals" },
+    { "value": "2.4x", "labelEn": "Increase in qualified inquiries", "labelId": "Kenaikan permintaan proyek" },
+    { "value": "0.6s", "labelEn": "Global edge first contentful paint", "labelId": "Waktu muat awal di Edge CDN" }
+  ],
+  "modules": [
+    { "code": "M1", "nameEn": "Typographic System", "nameId": "Sistem Tipografi", "descEn": "Bilingual editorial grid & proportional type scale", "descId": "Grid editorial dwibahasa & skala huruf proporsional" },
+    { "code": "M2", "nameEn": "Project Archive", "nameId": "Arsip Proyek", "descEn": "Filterable index by typology, year, and site area", "descId": "Indeks terfilter berdasarkan tipologi, tahun, dan luas" },
+    { "code": "M3", "nameEn": "MDX Publishing", "nameId": "Publikasi MDX", "descEn": "Lightweight Git-backed monograph workflow for architects", "descId": "Alur monograf ringan berbasis Git untuk tim arsitek" },
+    { "code": "M4", "nameEn": "Inquiry Intake", "nameId": "Formulir Proyek", "descEn": "Structured project scoping form for prospective clients", "descId": "Penjaringan ringkasan proyek terstruktur bagi klien baru" }
+  ],
+  "deliverablesEn": [
+    "Complete digital brand & typographic specification",
+    "Static-generated Next.js + MDX portfolio archive",
+    "Custom architectural spec sheet templates",
+    "Bilingual (ID/EN) content structure and SEO schema"
+  ],
+  "deliverablesId": [
+    "Panduan identitas digital & spesifikasi tipografi lengkap",
+    "Arsip portofolio statis Next.js + MDX",
+    "Templat lembar spesifikasi proyek arsitektur",
+    "Struktur konten dwibahasa (ID/EN) dan skema SEO"
+  ]
+}

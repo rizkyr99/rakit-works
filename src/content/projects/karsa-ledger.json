@@ -1,0 +1,42 @@
+{
+  "name": "Karsa Ledger",
+  "order": "01",
+  "client": "Karsa Financial Group",
+  "category": "SaaS Platform",
+  "year": "2026",
+  "scopeIndex": 0,
+  "summaryEn": "Multi-entity treasury and automated invoicing workspace for distributed Southeast Asian teams.",
+  "summaryId": "Ruang kerja kas multi-entitas dan faktur otomatis bagi tim lintas negara di Asia Tenggara.",
+  "scopeEn": "Product Architecture, Design System, Full-Stack Build",
+  "scopeId": "Arsitektur Produk, Sistem Desain, Pengembangan Full-Stack",
+  "stack": "Next.js, TypeScript, PostgreSQL, Tailwind CSS",
+  "outcomeEn": "Reduced monthly cross-border reconciliation time by 62% across 18 active finance teams.",
+  "outcomeId": "Memangkas waktu rekonsiliasi bulanan hingga 62% di 18 tim keuangan aktif.",
+  "challengeEn": "Finance leads were juggling fragmented spreadsheets, regional bank exports, and manual FX adjustments every month-end. Existing enterprise ERPs were too slow to configure and cluttered for lean regional operators.",
+  "challengeId": "Tim keuangan harus mengelola spreadsheet terpisah, mutasi bank lintas negara, dan penyesuaian kurs manual setiap akhir bulan. ERP besar terlalu lambat dikonfigurasi untuk tim operasional yang ringkas.",
+  "approachEn": "We assembled a modular double-entry ledger engine paired with a keyboard-first Swiss tabular interface. Every screen was stripped down to high-density financial clarity—instant inline filtering, deterministic FX conversion rules, and zero-lag invoice generation.",
+  "approachId": "Kami merakit mesin buku besar double-entry modular yang dipadukan dengan antarmuka tabular Swiss berbasis pintasan keyboard. Setiap layar difokuskan pada kejelasan data: filter instan, aturan kurs deterministik, dan penerbitan faktur tanpa jeda.",
+  "metrics": [
+    { "value": "62%", "labelEn": "Faster monthly reconciliation", "labelId": "Rekonsiliasi bulanan lebih cepat" },
+    { "value": "18", "labelEn": "Active regional finance teams", "labelId": "Tim keuangan regional aktif" },
+    { "value": "4 Currencies", "labelEn": "IDR, SGD, USD, MYR ledger sync", "labelId": "Sinkronisasi IDR, SGD, USD, MYR" }
+  ],
+  "modules": [
+    { "code": "M1", "nameEn": "Multi-Entity Core", "nameId": "Inti Multi-Entitas", "descEn": "Isolated entity ledgers with unified group rollups", "descId": "Buku besar terisolasi dengan konsolidasi grup otomatis" },
+    { "code": "M2", "nameEn": "FX Rules Engine", "nameId": "Mesin Aturan Kurs", "descEn": "Automated daily rate locks & variance flagging", "descId": "Penguncian kurs harian & deteksi selisih otomatis" },
+    { "code": "M3", "nameEn": "Invoice Pipeline", "nameId": "Alur Faktur", "descEn": "Scheduled billing, PDF generation & status webhooks", "descId": "Penagihan terjadwal, PDF otomatis & webhook status" },
+    { "code": "M4", "nameEn": "Audit Log", "nameId": "Jejak Audit", "descEn": "Immutable approval trail for every journal entry", "descId": "Riwayat persetujuan permanen untuk tiap entri jurnal" }
+  ],
+  "deliverablesEn": [
+    "Full-stack Next.js & PostgreSQL web application",
+    "48-component accessible financial UI design system",
+    "Automated bank CSV parser & multi-currency reconciliation workflow",
+    "Role-based access control and exportable audit ledger"
+  ],
+  "deliverablesId": [
+    "Aplikasi web full-stack Next.js & PostgreSQL",
+    "Sistem desain antarmuka keuangan berisi 48 komponen",
+    "Parser CSV bank otomatis & alur rekonsiliasi multi-mata uang",
+    "Kontrol akses berbasis peran dan ekspor laporan audit"
+  ]
+}
