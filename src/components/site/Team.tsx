@@ -113,7 +113,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
 
               <div className="mt-6 space-y-4 border-t border-cal-100 pt-4">
                 <div className="flex flex-wrap gap-1.5">
-                  {p.tags.map((tag) => (
+                  {p.tags[lang].map((tag) => (
                     <span key={tag} className="rounded bg-cal-100 px-2 py-0.5 text-[11.5px] text-cal-600">
                       {tag}
                     </span>

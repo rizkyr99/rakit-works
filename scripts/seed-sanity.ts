@@ -64,7 +64,7 @@ async function main() {
       cardRole: pair(p.cardRole),
       role: pair(p.role),
       cardBio: pair(p.cardBio),
-      tags: p.tags,
+      tags: pair(p.tags),
       loc: pair(p.loc),
       links: (p.links ?? []).map((l, j) => ({ _key: key(j), _type: 'link', ...l })),
       about: pair(p.about),

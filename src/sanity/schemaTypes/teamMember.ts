@@ -35,7 +35,12 @@ export const teamMember = defineType({
     defineField({ name: 'cardRole', title: 'Role (card)', type: 'localeString' }),
     defineField({ name: 'role', title: 'Role (profile)', type: 'localeString' }),
     defineField({ name: 'cardBio', title: 'Short bio (card)', type: 'localeText' }),
-    defineField({ name: 'tags', title: 'Skill tags', type: 'array', of: [{ type: 'string' }] }),
+    defineField({
+      name: 'tags',
+      title: 'Focus tags',
+      description: 'Plain words a business owner understands, not tool names.',
+      type: 'localeStringList',
+    }),
     defineField({ name: 'loc', title: 'Location line', type: 'localeString' }),
     defineField({
       name: 'links',

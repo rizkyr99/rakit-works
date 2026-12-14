@@ -508,7 +508,7 @@ export type TeamProfile = {
   /** Longer role in the profile modal. */
   role: L;
   cardBio: L;
-  tags: string[];
+  tags: L<string[]>;
   loc: L;
   links?: { label: string; url: string }[];
   about: L;
@@ -527,92 +527,101 @@ export const TEAM_PROFILES: TeamProfile[] = [
     cardRole: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     role: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     cardBio: {
-      en: 'Leads product architecture, Next.js frontend work, and fast 2-week pilot delivery.',
-      id: 'Merancang sistem, tampilan kasir yang mudah dipakai staf, dan rilis cepat dalam 2 minggu.',
+      en: 'Full-stack engineer at an enterprise mining company. Builds web and mobile apps for daily business work, like cashier, stock, attendance and dashboards.',
+      id: 'Full-stack engineer di perusahaan tambang skala enterprise. Membangun aplikasi web dan mobile untuk operasional bisnis, seperti kasir, stok, absensi, dan dasbor.',
     },
-    tags: ['Next.js', 'UI Engineering', 'System Design'],
+    tags: {
+      en: ['Business Systems', 'Dashboards', 'Automation'],
+      id: ['Sistem Bisnis', 'Dasbor', 'Otomasi'],
+    },
     loc: { en: 'South Sumatra, Indonesia · EN / ID', id: 'Sumatera Selatan, Indonesia · EN / ID' },
     links: [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rizkyrama99' },
       { label: 'ramarizdev.my.id', url: 'https://ramarizdev.my.id' },
     ],
     about: {
-      en: 'Software engineer focused on turning messy operational spreadsheets into calm, fast web interfaces. Leads product architecture, Next.js & Tailwind frontend craft, and 2-week working pilot sprints.',
-      id: 'Software engineer yang berfokus mengubah spreadsheet operasional yang rumit menjadi antarmuka web yang cepat dan tenang. Memimpin arsitektur produk, frontend Next.js & Tailwind, serta sprint pilot 2 minggu.',
+      en: 'Full-stack engineer at an enterprise mining company, working directly with end users to turn their needs into features. At Rakit Works he builds web and mobile apps that replace messy manual work: cashier, stock, attendance and owner dashboards.',
+      id: 'Full-stack engineer di perusahaan tambang skala enterprise yang terbiasa bekerja langsung dengan pengguna untuk mengubah kebutuhan mereka menjadi fitur. Di Rakit Works, ia membangun aplikasi web dan mobile untuk menggantikan kerja manual: kasir, stok, absensi, dan dasbor pemilik.',
     },
     focus: {
-      en: ['Next.js & TypeScript web apps', 'Fast cashier & dashboard UX', 'Rapid 2–4 week pilot architecture'],
-      id: ['Aplikasi web Next.js & TypeScript', 'UX kasir & dasbor yang cepat', 'Arsitektur pilot cepat 2–4 minggu'],
+      en: ['Business systems and internal tools', 'Web and mobile apps', 'Dashboards and automation'],
+      id: ['Sistem bisnis dan aplikasi internal', 'Aplikasi web dan mobile', 'Dasbor dan otomasi'],
     },
     work: {
-      en: ['Toko Utama & ATK SUKNI 2 Dashboard', 'Kondang Gym 2.0 QR Pilot', 'Rakit Works Bilingual Site & CMS'],
-      id: ['Dasbor Toko Utama & ATK SUKNI 2', 'Pilot QR Kondang Gym 2.0', 'Website EN / ID & CMS Rakit Works'],
+      en: ['Toko Utama & ATK SUKNI 2 dashboard', 'Rakit Works website & CMS'],
+      id: ['Dasbor Toko Utama & ATK SUKNI 2', 'Website & CMS Rakit Works'],
     },
     principle: {
-      en: 'Ship something real onto the client’s actual counter in week two, then refine from real clicks.',
-      id: 'Rilis sistem nyata ke meja kasir klien di minggu kedua, lalu sempurnakan dari penggunaan langsung.',
+      en: 'Put something real in the client’s hands early, then improve it from how people actually use it.',
+      id: 'Berikan sistem nyata ke klien sejak awal, lalu sempurnakan dari cara orang benar-benar memakainya.',
     },
   },
   {
-    avatar: 'ENG',
-    icon: 'terminal',
-    tab: { en: 'Engineer', id: 'Engineer' },
+    avatar: 'IO',
+    icon: 'avatar',
+    tab: { en: 'Ichvandi', id: 'Ichvandi' },
     badge: { en: 'ENGINEERING', id: 'ENGINEERING' },
     name: { en: 'Ichvandi Octa Maulana', id: 'Ichvandi Octa Maulana' },
-    cardRole: { en: 'Software Engineer', id: 'Software Engineer' },
+    cardRole: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     role: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     cardBio: {
-      en: 'Handles backend reliability, inventory data modeling, multi-branch sync, and stable deployments.',
-      id: 'Menjaga kecepatan sistem, keamanan data stok, dan sinkronisasi antar-cabang tetap stabil setiap hari.',
+      en: 'Senior Android engineer at a large investing app used by millions. Builds web and mobile apps that feel easy and stay stable.',
+      id: 'Senior Android engineer di aplikasi investasi besar yang dipakai jutaan orang. Membangun aplikasi web dan mobile yang mudah dipakai dan tetap stabil.',
     },
-    tags: ['Full-Stack', 'Databases', 'DevOps'],
+    tags: {
+      en: ['Customer Apps', 'Easy to Use', 'Reliability'],
+      id: ['Aplikasi Pelanggan', 'Mudah Dipakai', 'Keandalan'],
+    },
     loc: { en: 'Indonesia · EN / ID', id: 'Indonesia · EN / ID' },
     about: {
-      en: 'Full-stack engineer responsible for database reliability, multi-branch inventory sync, authentication, and zero-drama deployments so store systems stay dependable every day.',
-      id: 'Full-stack engineer yang bertanggung jawab atas database yang andal, sinkronisasi inventaris multi-cabang, autentikasi, dan deployment stabil agar sistem toko selalu siap pakai.',
+      en: 'Senior Android engineer at a large investing app used by millions. He brings that experience to Rakit Works: web and mobile apps that feel easy for customers and stay stable as the business grows.',
+      id: 'Senior Android engineer di aplikasi investasi besar yang dipakai jutaan orang. Pengalaman itu ia bawa ke Rakit Works: aplikasi web dan mobile yang mudah dipakai pelanggan dan tetap stabil saat bisnis tumbuh.',
     },
     focus: {
-      en: ['Inventory & transaction data modeling', 'Multi-branch sync & API design', 'Production reliability & backups'],
-      id: ['Pemodelan data inventaris & transaksi', 'Sinkronisasi multi-cabang & API', 'Keandalan produksi & backup'],
+      en: ['Customer-facing mobile apps', 'Web apps', 'App speed and stability'],
+      id: ['Aplikasi mobile untuk pelanggan', 'Aplikasi web', 'Kecepatan dan stabilitas aplikasi'],
     },
     work: {
-      en: ['Multi-branch stock opname engine', 'Automated low-stock alert logic', 'Member check-in verification API'],
-      id: ['Sistem stock opname multi-cabang', 'Logika peringatan stok menipis otomatis', 'API verifikasi check-in member'],
+      en: ['Rakit Works web and mobile builds'],
+      id: ['Pengembangan web dan mobile Rakit Works'],
     },
     principle: {
-      en: 'Boring, rock-solid data integrity beats flashy features when a store is busy.',
-      id: 'Integritas data yang solid jauh lebih penting daripada fitur rumit saat toko sedang ramai.',
+      en: 'A good app is one customers can use without thinking, even on a busy day.',
+      id: 'Aplikasi yang baik bisa dipakai pelanggan tanpa berpikir, bahkan di hari tersibuk.',
     },
   },
   {
-    avatar: 'OPS',
-    icon: 'store',
-    tab: { en: 'Retail Partner', id: 'Partner Ritel' },
+    avatar: 'MJ',
+    icon: 'avatar',
+    tab: { en: 'Jodi', id: 'Jodi' },
     badge: { en: 'OPERATIONS', id: 'OPERASIONAL' },
     name: { en: 'Muhammad Jodi Ramadhan', id: 'Muhammad Jodi Ramadhan' },
-    cardRole: { en: 'Retail Operations Partner', id: 'Partner Operasional Ritel' },
-    role: { en: 'Co-Founder · Retail Operations Partner', id: 'Co-Founder · Partner Operasional Ritel' },
+    cardRole: { en: 'Co-Founder · Business & Operations', id: 'Co-Founder · Bisnis & Operasional' },
+    role: { en: 'Co-Founder · Business & Operations', id: 'Co-Founder · Bisnis & Operasional' },
     cardBio: {
-      en: 'Runs physical convenience and stationery stores, keeping every workflow practical for real cashiers.',
-      id: 'Mengelola toko kelontong dan ATK fisik agar setiap alur kerja tetap praktis untuk kasir.',
+      en: 'An active business owner. Makes sure every project makes sense for your team, your daily work, and your money.',
+      id: 'Pelaku usaha aktif. Memastikan setiap proyek masuk akal untuk tim, alur kerja harian, dan keuangan Anda.',
     },
-    tags: ['Multi-Store Retail', 'Workflow QA', 'Client Discovery'],
-    loc: { en: 'Indonesia · Physical Retail Operator', id: 'Indonesia · Praktisi Toko Ritel' },
+    tags: {
+      en: ['Business Strategy', 'Operations', 'Client Needs'],
+      id: ['Strategi Bisnis', 'Operasional', 'Kebutuhan Klien'],
+    },
+    loc: { en: 'Indonesia · Business Owner', id: 'Indonesia · Pelaku Usaha' },
     about: {
-      en: 'Owns and runs multiple physical retail shops, including convenience and stationery stores. Translates real cashier bottlenecks, stock-opname habits, and owner cashflow questions into clear product requirements.',
-      id: 'Memiliki dan menjalankan beberapa toko ritel fisik, termasuk toko kelontong dan ATK. Menerjemahkan kendala kasir, kebiasaan stock opname, dan kebutuhan arus kas pemilik menjadi spesifikasi produk yang tepat sasaran.',
+      en: 'An active business owner who knows what daily operations feel like. He makes sure every project makes practical sense for your team, your workflow and your bottom line, from the first call to launch.',
+      id: 'Pelaku usaha aktif yang paham rasanya menjalankan operasional harian. Ia memastikan setiap proyek praktis bagi tim, alur kerja, dan keuangan Anda, dari diskusi pertama sampai rilis.',
     },
     focus: {
-      en: ['Real-world store workflow validation', 'Cashier speed & edge-case QA', 'Client discovery & onboarding'],
-      id: ['Validasi alur kerja toko nyata', 'Uji kecepatan kasir & kasus lapangan', 'Eksplorasi klien & pendampingan'],
+      en: ['Business strategy', 'Operations and workflows', 'Client needs and onboarding'],
+      id: ['Strategi bisnis', 'Operasional dan alur kerja', 'Kebutuhan klien dan pendampingan'],
     },
     work: {
-      en: ['Toko Utama & ATK SUKNI 2 pilot testing', 'Supplier PO & daily cashflow templates', 'Local SME & gym pilot outreach'],
-      id: ['Uji lapangan Toko Utama & ATK SUKNI 2', 'Template PO supplier & kas harian', 'Pendekatan pilot UMKM & gym lokal'],
+      en: ['Client discovery and project scoping', 'Workflow checks before launch'],
+      id: ['Diskusi kebutuhan dan lingkup proyek', 'Pengecekan alur kerja sebelum rilis'],
     },
     principle: {
-      en: 'If a new cashier cannot learn the screen in five minutes during rush hour, it is too complicated.',
-      id: 'Jika kasir baru tidak bisa memahami layar dalam lima menit saat jam ramai, berarti terlalu rumit.',
+      en: 'If a new staff member can’t learn the screen in five minutes, it is too complicated.',
+      id: 'Jika staf baru tidak bisa memahami layar dalam lima menit, berarti terlalu rumit.',
     },
   },
 ];

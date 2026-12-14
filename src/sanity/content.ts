@@ -44,7 +44,7 @@ type RawMember = {
   cardRole?: LS;
   role?: LS;
   cardBio?: LS;
-  tags?: string[] | null;
+  tags?: string[] | LL;
   loc?: LS;
   links?: { label?: string; url?: string }[] | null;
   about?: LS;
@@ -143,7 +143,8 @@ function toMember(raw: RawMember): TeamProfile {
     cardRole: str(raw.cardRole ?? null),
     role: str(raw.role ?? raw.cardRole ?? null),
     cardBio: str(raw.cardBio ?? null),
-    tags: raw.tags ?? [],
+    // Older documents stored tags as a plain list; use it for both languages.
+    tags: Array.isArray(raw.tags) ? { en: raw.tags, id: raw.tags } : list(raw.tags),
     loc: str(raw.loc ?? null),
     links: links.length ? links : undefined,
     about: str(raw.about ?? null),
