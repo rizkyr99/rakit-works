@@ -498,6 +498,8 @@ type L<T = string> = Record<Lang, T>;
 export type TeamProfile = {
   avatar: string;
   icon: 'avatar' | 'terminal' | 'store';
+  /** Real portrait; `position` is a CSS object-position built from the Sanity hotspot. */
+  photo?: { src: string; alt: string; position: string };
   tab: L;
   badge: L;
   name: L;

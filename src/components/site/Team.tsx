@@ -1,23 +1,68 @@
 'use client';
 
+import Image from 'next/image';
 import { useLang } from './LangContext';
 import Modal from './Modal';
-import { CloseIcon, GlobeIcon, LinkedInIcon, StoreIcon, TerminalIcon } from './Icons';
+import { CloseIcon, GlobeIcon, LinkedInIcon } from './Icons';
 import type { TeamProfile } from '@/lib/copy';
+
+/** Initials for the photo placeholder: the Initials field, or the first letters of the name. */
+function initialsOf(p: TeamProfile) {
+  if (p.icon === 'avatar' && p.avatar) return p.avatar;
+  return p.name.en
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+/** Large portrait at the top of each card; a soft initials tile until a photo is added. */
+function Portrait({ p, badge, priority = false }: { p: TeamProfile; badge: string; priority?: boolean }) {
+  return (
+    <div className="relative aspect-[4/5] overflow-hidden bg-cal-200">
+      {p.photo ? (
+        <Image
+          src={p.photo.src}
+          alt={p.photo.alt}
+          fill
+          priority={priority}
+          sizes="(min-width: 768px) 360px, 100vw"
+          style={{ objectPosition: p.photo.position }}
+          className="cal-img-zoom object-cover grayscale-[35%] transition-[filter] duration-500 group-hover:grayscale-0"
+        />
+      ) : (
+        <div className="cal-ui-stage flex h-full items-center justify-center">
+          <span className="font-cal text-[64px] text-cal-300">{initialsOf(p)}</span>
+        </div>
+      )}
+      {badge && (
+        <span className="absolute left-3 top-3 rounded-md border border-cal-200 bg-white/90 px-2.5 py-1 font-mono text-[11px] text-cal-600 backdrop-blur">
+          {badge}
+        </span>
+      )}
+    </div>
+  );
+}
 
 function Avatar({ p, large = false }: { p: TeamProfile; large?: boolean }) {
   const box = large ? 'h-16 w-16 rounded-2xl' : 'h-12 w-12 rounded-xl';
-  if (p.icon === 'avatar') {
+  if (p.photo) {
     return (
-      <div className={`${box} font-cal flex shrink-0 items-center justify-center bg-cal-900 text-white ${large ? 'text-[22px]' : 'text-[18px]'}`}>
-        {p.avatar}
+      <div className={`${box} relative shrink-0 overflow-hidden bg-cal-200`}>
+        <Image
+          src={p.photo.src}
+          alt={p.photo.alt}
+          fill
+          sizes={large ? '64px' : '48px'}
+          style={{ objectPosition: p.photo.position }}
+          className="object-cover"
+        />
       </div>
     );
   }
-  const Icon = p.icon === 'store' ? StoreIcon : TerminalIcon;
   return (
-    <div className={`${box} flex shrink-0 items-center justify-center border border-cal-200 bg-cal-100 text-cal-900`}>
-      <Icon className={large ? 'h-6 w-6' : 'h-5 w-5'} />
+    <div className={`${box} font-cal flex shrink-0 items-center justify-center bg-cal-900 text-white ${large ? 'text-[22px]' : 'text-[18px]'}`}>
+      {initialsOf(p)}
     </div>
   );
 }
@@ -47,14 +92,20 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {team.map((p, i) => (
-            <div key={`${p.name.en}-${i}`} className="cal-shadow flex flex-col justify-between rounded-2xl border border-cal-200 bg-white p-6">
+            <div
+              key={`${p.name.en}-${i}`}
+              className="cal-shadow group flex flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
+            >
+              <button
+                type="button"
+                onClick={() => onOpenProfile(i)}
+                aria-label={`${t.team.viewProfile}: ${p.name[lang]}`}
+                className="block text-left"
+              >
+                <Portrait p={p} badge={p.badge[lang]} />
+              </button>
+              <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                <div className="mb-6 flex items-center justify-between">
-                  <Avatar p={p} />
-                  <span className="rounded-md border border-cal-200 bg-cal-100 px-2.5 py-1 font-mono text-[11px] text-cal-600">
-                    {p.badge[lang]}
-                  </span>
-                </div>
                 <h3 className="font-cal text-[22px] text-cal-900">{p.name[lang]}</h3>
                 <p className="mb-3 mt-0.5 text-[13px] font-medium text-cal-500">{p.cardRole[lang]}</p>
                 <p className="text-[13.5px] leading-[1.6] text-cal-500">{p.cardBio[lang]}</p>
@@ -94,6 +145,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
                     </div>
                   )}
                 </div>
+              </div>
               </div>
             </div>
           ))}

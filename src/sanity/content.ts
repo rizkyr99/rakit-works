@@ -38,6 +38,7 @@ type RawMember = {
   name: string;
   icon?: TeamProfile['icon'];
   avatar?: string;
+  photo?: { alt?: string; url?: string; hotspot?: { x?: number; y?: number } } | null;
   tab?: LS;
   badge?: LS;
   cardRole?: LS;
@@ -64,7 +65,12 @@ const QUERY = groq`{
     }
   },
   "team": *[_type == "teamMember"] | order(order asc) {
-    name, icon, avatar, tab, badge, cardRole, role, cardBio, tags, loc, links, about, focus, work, principle
+    name, icon, avatar, tab,
+    "photo": select(defined(photo.asset) => {
+      "alt": photo.alt,
+      "url": photo.asset->url,
+      "hotspot": photo.hotspot
+    }), badge, cardRole, role, cardBio, tags, loc, links, about, focus, work, principle
   }
 }`;
 
@@ -124,6 +130,13 @@ function toMember(raw: RawMember): TeamProfile {
   return {
     avatar: raw.avatar || initials(raw.name),
     icon: raw.icon ?? 'avatar',
+    photo: raw.photo?.url
+      ? {
+          src: `${raw.photo.url}?w=900&auto=format`,
+          alt: raw.photo.alt || raw.name,
+          position: `${Math.round((raw.photo.hotspot?.x ?? 0.5) * 100)}% ${Math.round((raw.photo.hotspot?.y ?? 0.3) * 100)}%`,
+        }
+      : undefined,
     tab: raw.tab?.id || raw.tab?.en ? str(raw.tab) : { en: raw.name.split(' ')[0], id: raw.name.split(' ')[0] },
     badge: str(raw.badge ?? null),
     name: { en: raw.name, id: raw.name },
