@@ -26,7 +26,7 @@ export type CaseStudy = {
 
 export const DASHBOARD_IMAGE = {
   src: '/images/work/toko-utama-dashboard.webp',
-  alt: 'Toko Utama and ATK SUKNI 2 custom dashboard built by Rakit Works',
+  alt: 'Tera stock and cashier dashboard built by Rakit Works',
   width: 1440,
   height: 900,
 };
@@ -39,7 +39,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       cardTag: 'RETAIL · STOCK & CASHIER',
       cardTime: '2 STORES',
       cardDesc: 'A stock and cashier dashboard for two stationery stores, in one place.',
-      title: 'Toko Utama & ATK SUKNI 2',
+      title: 'Tera',
       summary:
         'Two stationery stores used to count stock by hand at the end of each week. We built one dashboard for both: it shows what is running low, what the stock is worth, and lets the owner move between stores in a click.',
       metrics: [
@@ -57,7 +57,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       cardTag: 'RITEL · STOK & KASIR',
       cardTime: '2 TOKO',
       cardDesc: 'Dasbor stok dan kasir untuk dua toko ATK, dalam satu tempat.',
-      title: 'Toko Utama & ATK SUKNI 2',
+      title: 'Tera',
       summary:
         'Dua toko ATK sebelumnya menghitung stok secara manual setiap akhir pekan. Kami membuat satu dasbor untuk keduanya: terlihat barang yang menipis, nilai stok, dan pemilik bisa pindah toko dengan sekali klik.',
       metrics: [
@@ -179,8 +179,8 @@ export const TEAM_PROFILES: TeamProfile[] = [
       id: ['Sistem bisnis skala besar', 'Integrasi dengan sistem mitra', 'Aplikasi web dan mobile'],
     },
     work: {
-      en: ['Toko Utama & ATK SUKNI 2 dashboard', 'Rakit Works website & CMS'],
-      id: ['Dasbor Toko Utama & ATK SUKNI 2', 'Website & CMS Rakit Works'],
+      en: ['Tera stock & cashier app', 'Rakit Works website & CMS'],
+      id: ['Aplikasi stok & kasir Tera', 'Website & CMS Rakit Works'],
     },
     principle: {
       en: 'Put something real in the client’s hands early, then improve it from how people actually use it.',

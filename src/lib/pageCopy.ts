@@ -22,7 +22,7 @@ const en = {
   },
   featured: {
     tag: 'Featured project',
-    name: 'Toko Utama & ATK SUKNI 2',
+    name: 'Tera',
     sub: 'A stock and cashier dashboard for two stationery stores.',
     btn: 'View project',
   },
@@ -145,7 +145,7 @@ const id: Copy = {
   },
   featured: {
     tag: 'Proyek pilihan',
-    name: 'Toko Utama & ATK SUKNI 2',
+    name: 'Tera',
     sub: 'Dasbor stok dan kasir untuk dua toko ATK.',
     btn: 'Lihat proyek',
   },

@@ -63,7 +63,7 @@ export default function Hero({ onOpenFeatured, featured }: HeroProps) {
                 {t.featured.tag}
               </div>
               {featured && (
-                <TiltedUi image={featured.image} url="app.tokoutama.id" sizes="(min-width: 1024px) 680px, 100vw" />
+                <TiltedUi image={featured.image} sizes="(min-width: 1024px) 680px, 100vw" />
               )}
             </div>
             <div className="flex flex-col justify-between gap-4 border-t border-cal-200 p-6 sm:flex-row sm:items-center">
