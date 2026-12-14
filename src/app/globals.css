@@ -62,6 +62,16 @@
     box-shadow: -10px 26px 46px -10px rgba(16, 16, 16, 0.22), 0 0 0 1px rgba(16, 16, 16, 0.1);
   }
 
+  /* Portrait (phone) screenshots: gentle tilt, no zoom, whole screen visible */
+  .cal-ui-tilted-portrait {
+    transform: rotateX(6deg) rotateY(-14deg) rotateZ(-2deg);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    box-shadow: -16px 22px 40px -10px rgba(16, 16, 16, 0.22);
+  }
+  .group:hover .cal-ui-tilted-portrait {
+    transform: rotateX(2deg) rotateY(-5deg) rotateZ(-1deg) scale(1.03);
+  }
+
   .cal-img-zoom {
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -72,6 +82,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cal-ui-tilted,
+  .cal-ui-tilted-portrait,
   .cal-img-zoom {
     transition: none;
   }

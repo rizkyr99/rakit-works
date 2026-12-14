@@ -103,14 +103,22 @@ export function CaseModal({
             <p className="text-[14.5px] leading-[1.65] text-cal-500">{cs[lang].summary}</p>
 
             {cs.image.kind === 'ui' && (
-              <div className="overflow-hidden rounded-xl border border-cal-200 bg-cal-100">
+              <div
+                className={`overflow-hidden rounded-xl border border-cal-200 bg-cal-100 ${
+                  cs.image.height > cs.image.width ? 'flex justify-center py-5' : ''
+                }`}
+              >
                 <Image
                   src={cs.image.src}
                   alt={cs.image.alt}
                   width={cs.image.width}
                   height={cs.image.height}
                   sizes="(min-width: 768px) 720px, 100vw"
-                  className="block h-auto w-full"
+                  className={
+                    cs.image.height > cs.image.width
+                      ? 'block h-auto max-h-[60vh] w-auto rounded-lg'
+                      : 'block h-auto w-full'
+                  }
                 />
               </div>
             )}
