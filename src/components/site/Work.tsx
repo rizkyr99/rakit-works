@@ -127,24 +127,35 @@ export function CaseModal({
             <p className="text-[14.5px] leading-[1.65] text-cal-500">{cs[lang].summary}</p>
 
             {cs.image.kind === 'ui' && (
-              <div
-                className={`overflow-hidden rounded-xl border border-cal-200 bg-cal-100 ${
-                  cs.image.height > cs.image.width ? 'flex justify-center py-5' : ''
-                }`}
-              >
-                <Image
-                  src={cs.image.src}
-                  alt={cs.image.alt}
-                  width={cs.image.width}
-                  height={cs.image.height}
-                  sizes="(min-width: 768px) 720px, 100vw"
-                  className={
-                    cs.image.height > cs.image.width
-                      ? 'block h-auto max-h-[60vh] w-auto rounded-lg'
-                      : 'block h-auto w-full'
-                  }
-                />
-              </div>
+              cs.image.height > cs.image.width ? (
+                // Portrait screenshot: show it inside a phone frame on the grey stage.
+                <div className="cal-ui-stage flex justify-center overflow-hidden rounded-xl border border-cal-200 py-6">
+                  <div
+                    className="relative w-[min(260px,60vw)] overflow-hidden rounded-[30px] border-[7px] border-cal-900 bg-white shadow-[0_24px_48px_-16px_rgba(16,16,16,0.35)]"
+                    style={{ aspectRatio: `${cs.image.width} / ${cs.image.height}`, maxHeight: '62vh' }}
+                  >
+                    <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[34%] -translate-x-1/2 rounded-full bg-cal-900" />
+                    <Image
+                      src={cs.image.src}
+                      alt={cs.image.alt}
+                      fill
+                      sizes="260px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-xl border border-cal-200 bg-cal-100">
+                  <Image
+                    src={cs.image.src}
+                    alt={cs.image.alt}
+                    width={cs.image.width}
+                    height={cs.image.height}
+                    sizes="(min-width: 768px) 720px, 100vw"
+                    className="block h-auto w-full"
+                  />
+                </div>
+              )
             )}
 
             <div className="grid grid-cols-3 gap-3">
