@@ -527,12 +527,12 @@ export const TEAM_PROFILES: TeamProfile[] = [
     cardRole: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     role: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     cardBio: {
-      en: 'Full-stack engineer at an enterprise mining company. Builds web and mobile apps for daily business work, like cashier, stock, attendance and dashboards.',
-      id: 'Full-stack engineer di perusahaan tambang skala enterprise. Membangun aplikasi web dan mobile untuk operasional bisnis, seperti kasir, stok, absensi, dan dasbor.',
+      en: 'Full-stack engineer at an enterprise mining company, building modules for its large company super app, like coal sales and rail distribution.',
+      id: 'Full-stack engineer di perusahaan tambang skala enterprise, membangun modul untuk super app perusahaan, seperti penjualan batu bara dan distribusi kereta.',
     },
     tags: {
-      en: ['Business Systems', 'Dashboards', 'Automation'],
-      id: ['Sistem Bisnis', 'Dasbor', 'Otomasi'],
+      en: ['Business Systems', 'Integrations', 'Web & Mobile'],
+      id: ['Sistem Bisnis', 'Integrasi', 'Web & Mobile'],
     },
     loc: { en: 'South Sumatra, Indonesia · EN / ID', id: 'Sumatera Selatan, Indonesia · EN / ID' },
     links: [
@@ -540,12 +540,12 @@ export const TEAM_PROFILES: TeamProfile[] = [
       { label: 'ramarizdev.my.id', url: 'https://ramarizdev.my.id' },
     ],
     about: {
-      en: 'Full-stack engineer at an enterprise mining company, working directly with end users to turn their needs into features. At Rakit Works he builds web and mobile apps that replace messy manual work: cashier, stock, attendance and owner dashboards.',
-      id: 'Full-stack engineer di perusahaan tambang skala enterprise yang terbiasa bekerja langsung dengan pengguna untuk mengubah kebutuhan mereka menjadi fitur. Di Rakit Works, ia membangun aplikasi web dan mobile untuk menggantikan kerja manual: kasir, stok, absensi, dan dasbor pemilik.',
+      en: 'Full-stack engineer at an enterprise mining company. He builds modules for its company super app, including a coal sales module for buyers and a distribution module connected to the rail operator. At Rakit Works he brings that experience to web and mobile apps for growing businesses.',
+      id: 'Full-stack engineer di perusahaan tambang skala enterprise. Ia membangun modul untuk super app perusahaan, termasuk modul penjualan batu bara untuk pembeli dan modul distribusi yang terhubung dengan operator kereta. Di Rakit Works, pengalaman itu ia bawa ke aplikasi web dan mobile untuk bisnis yang sedang tumbuh.',
     },
     focus: {
-      en: ['Business systems and internal tools', 'Web and mobile apps', 'Dashboards and automation'],
-      id: ['Sistem bisnis dan aplikasi internal', 'Aplikasi web dan mobile', 'Dasbor dan otomasi'],
+      en: ['Large business systems', 'Integrations with partner systems', 'Web and mobile apps'],
+      id: ['Sistem bisnis skala besar', 'Integrasi dengan sistem mitra', 'Aplikasi web dan mobile'],
     },
     work: {
       en: ['Toko Utama & ATK SUKNI 2 dashboard', 'Rakit Works website & CMS'],
