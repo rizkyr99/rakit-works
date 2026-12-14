@@ -496,7 +496,6 @@ export type TeamProfile = {
   icon: 'avatar' | 'terminal' | 'store';
   tab: L;
   badge: L;
-  /** Fallback display name; replaced by the Keystatic team entry when present. */
   name: L;
   /** Short role on the card. */
   cardRole: L;
@@ -553,7 +552,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
     icon: 'terminal',
     tab: { en: 'Engineer', id: 'Engineer' },
     badge: { en: 'ENGINEERING', id: 'ENGINEERING' },
-    name: { en: 'Co-Founder (Engineering)', id: 'Co-Founder (Engineering)' },
+    name: { en: 'Ichvandi Octa Maulana', id: 'Ichvandi Octa Maulana' },
     cardRole: { en: 'Software Engineer', id: 'Software Engineer' },
     role: { en: 'Co-Founder · Software Engineer', id: 'Co-Founder · Software Engineer' },
     cardBio: {
@@ -584,7 +583,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
     icon: 'store',
     tab: { en: 'Retail Partner', id: 'Partner Ritel' },
     badge: { en: 'OPERATIONS', id: 'OPERASIONAL' },
-    name: { en: 'Co-Founder (Retail Partner)', id: 'Co-Founder (Partner Ritel)' },
+    name: { en: 'Muhammad Jodi Ramadhan', id: 'Muhammad Jodi Ramadhan' },
     cardRole: { en: 'Retail Operations Partner', id: 'Partner Operasional Ritel' },
     role: { en: 'Co-Founder · Retail Operations Partner', id: 'Co-Founder · Partner Operasional Ritel' },
     cardBio: {

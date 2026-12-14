@@ -3,13 +3,7 @@
 import { useLang } from './LangContext';
 import Modal from './Modal';
 import { CloseIcon, GlobeIcon, LinkedInIcon, StoreIcon, TerminalIcon } from './Icons';
-import { TEAM_PROFILES, type TeamProfile } from '@/lib/copy';
-
-type Names = (string | undefined)[];
-
-function displayName(p: TeamProfile, i: number, names: Names, lang: 'en' | 'id') {
-  return names[i] || p.name[lang];
-}
+import type { TeamProfile } from '@/lib/copy';
 
 function Avatar({ p, large = false }: { p: TeamProfile; large?: boolean }) {
   const box = large ? 'h-16 w-16 rounded-2xl' : 'h-12 w-12 rounded-xl';
@@ -28,7 +22,7 @@ function Avatar({ p, large = false }: { p: TeamProfile; large?: boolean }) {
   );
 }
 
-export function Team({ names, onOpenProfile }: { names: Names; onOpenProfile: (i: number) => void }) {
+export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfile: (i: number) => void }) {
   const { lang, t } = useLang();
 
   return (
@@ -52,8 +46,8 @@ export function Team({ names, onOpenProfile }: { names: Names; onOpenProfile: (i
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {TEAM_PROFILES.map((p, i) => (
-            <div key={p.avatar} className="cal-shadow flex flex-col justify-between rounded-2xl border border-cal-200 bg-white p-6">
+          {team.map((p, i) => (
+            <div key={`${p.name.en}-${i}`} className="cal-shadow flex flex-col justify-between rounded-2xl border border-cal-200 bg-white p-6">
               <div>
                 <div className="mb-6 flex items-center justify-between">
                   <Avatar p={p} />
@@ -61,7 +55,7 @@ export function Team({ names, onOpenProfile }: { names: Names; onOpenProfile: (i
                     {p.badge[lang]}
                   </span>
                 </div>
-                <h3 className="font-cal text-[22px] text-cal-900">{displayName(p, i, names, lang)}</h3>
+                <h3 className="font-cal text-[22px] text-cal-900">{p.name[lang]}</h3>
                 <p className="mb-3 mt-0.5 text-[13px] font-medium text-cal-500">{p.cardRole[lang]}</p>
                 <p className="text-[13.5px] leading-[1.6] text-cal-500">{p.cardBio[lang]}</p>
               </div>
@@ -91,7 +85,7 @@ export function Team({ names, onOpenProfile }: { names: Names; onOpenProfile: (i
                           href={lk.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${displayName(p, i, names, lang)} — ${lk.label}`}
+                          aria-label={`${p.name[lang]} — ${lk.label}`}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cal-200 bg-cal-50 text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
                         >
                           {lk.label === 'LinkedIn' ? <LinkedInIcon /> : <GlobeIcon className="h-3.5 w-3.5" />}
@@ -110,18 +104,18 @@ export function Team({ names, onOpenProfile }: { names: Names; onOpenProfile: (i
 }
 
 export function ProfileModal({
+  team,
   index,
-  names,
   onSelect,
   onClose,
 }: {
+  team: TeamProfile[];
   index: number | null;
-  names: Names;
   onSelect: (i: number) => void;
   onClose: () => void;
 }) {
   const { lang, t } = useLang();
-  const p = index === null ? null : TEAM_PROFILES[index];
+  const p = index === null ? null : (team[index] ?? null);
 
   return (
     <Modal open={p !== null} onClose={onClose} labelledBy="profile-name" maxWidth="max-w-2xl">
@@ -129,9 +123,9 @@ export function ProfileModal({
         <>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-cal-200 bg-white px-6 py-4">
             <div className="flex items-center gap-1.5" role="tablist">
-              {TEAM_PROFILES.map((tp, i) => (
+              {team.map((tp, i) => (
                 <button
-                  key={tp.avatar}
+                  key={`${tp.name.en}-${i}`}
                   type="button"
                   role="tab"
                   aria-selected={i === index}
@@ -160,7 +154,7 @@ export function ProfileModal({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 id="profile-name" className="font-cal text-[26px] leading-tight text-cal-900">
-                    {displayName(p, index, names, lang)}
+                    {p.name[lang]}
                   </h3>
                   <span className="rounded-md border border-cal-200 bg-cal-100 px-2.5 py-0.5 font-mono text-[11px] text-cal-600">
                     {p.badge[lang]}

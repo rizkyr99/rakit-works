@@ -6,16 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sanity:seed": "sanity exec scripts/seed-sanity.ts --with-user-token"
   },
   "dependencies": {
-    "@keystatic/core": "^0.6.10",
-    "@keystatic/next": "^5.0.5",
-    "@markdoc/markdoc": "^0.4.0",
     "lucide-react": "^0.460.0",
     "next": "^15.1.6",
+    "next-sanity": "^11.6.13",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "sanity": "^4.22.1",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

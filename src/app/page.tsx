@@ -1,22 +1,10 @@
-import { createReader } from '@keystatic/core/reader';
-import keystaticConfig from '../../keystatic.config';
 import SiteClient from '@/components/site/SiteClient';
+import { getSiteContent } from '@/sanity/content';
 
-const reader = createReader(process.cwd(), keystaticConfig);
-
-const FALLBACK_EMAIL = 'rakitworksteam@gmail.com';
+// Re-check Sanity at most once a minute (keep in sync with REVALIDATE_SECONDS).
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const [site, team] = await Promise.all([
-    reader.singletons.siteSettings.read(),
-    reader.collections.team.all(),
-  ]);
-
-  // Team cards are ordered by the Keystatic "code" field (M-01, M-02, M-03).
-  const teamNames = team
-    .map((m) => m.entry)
-    .sort((a, b) => a.code.localeCompare(b.code))
-    .map((m) => m.name);
-
-  return <SiteClient email={site?.email || FALLBACK_EMAIL} teamNames={teamNames} />;
+  const { email, cases, team } = await getSiteContent();
+  return <SiteClient email={email} cases={cases} team={team} />;
 }

@@ -2,7 +2,7 @@
 
 import { useLang } from './LangContext';
 import TiltedUi from './TiltedUi';
-import { EST_OUTPUTS, type EstScale, type EstType } from '@/lib/copy';
+import { EST_OUTPUTS, type CaseStudy, type EstScale, type EstType } from '@/lib/copy';
 
 type HeroProps = {
   estType: EstType;
@@ -10,6 +10,7 @@ type HeroProps = {
   onEstType: (v: EstType) => void;
   onEstScale: (v: EstScale) => void;
   onOpenFeatured: () => void;
+  featured?: CaseStudy;
 };
 
 const choice = (active: boolean) =>
@@ -17,7 +18,7 @@ const choice = (active: boolean) =>
     active ? 'border-cal-900 bg-cal-900 text-white' : 'border-cal-200 bg-cal-50 text-cal-700 hover:border-cal-400'
   }`;
 
-export default function Hero({ estType, estScale, onEstType, onEstScale, onOpenFeatured }: HeroProps) {
+export default function Hero({ estType, estScale, onEstType, onEstScale, onOpenFeatured, featured }: HeroProps) {
   const { lang, t } = useLang();
   const plan = EST_OUTPUTS[estType][lang][estScale];
 
@@ -48,11 +49,13 @@ export default function Hero({ estType, estScale, onEstType, onEstScale, onOpenF
               <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-lg border border-cal-200 bg-white/90 px-2.5 py-1 text-[11.5px] font-medium text-cal-700 backdrop-blur">
                 {t.featured.tag}
               </div>
-              <TiltedUi url="app.tokoutama.id" sizes="(min-width: 1024px) 680px, 100vw" />
+              {featured && (
+                <TiltedUi image={featured.image} url="app.tokoutama.id" sizes="(min-width: 1024px) 680px, 100vw" />
+              )}
             </div>
             <div className="flex flex-col justify-between gap-4 border-t border-cal-200 p-6 sm:flex-row sm:items-center">
               <div>
-                <p className="font-cal text-[21px] text-cal-900">{t.featured.name}</p>
+                <p className="font-cal text-[21px] text-cal-900">{featured?.[lang].title ?? t.featured.name}</p>
                 <p className="mt-0.5 text-[13.5px] text-cal-500">{t.featured.sub}</p>
               </div>
               <button

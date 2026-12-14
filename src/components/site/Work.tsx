@@ -5,9 +5,9 @@ import { useLang } from './LangContext';
 import Modal from './Modal';
 import TiltedUi from './TiltedUi';
 import { CheckIcon, CloseIcon } from './Icons';
-import { CASE_STUDIES } from '@/lib/copy';
+import type { CaseStudy } from '@/lib/copy';
 
-export function Work({ onOpenCase }: { onOpenCase: (index: number) => void }) {
+export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (index: number) => void }) {
   const { lang, t } = useLang();
 
   return (
@@ -19,16 +19,16 @@ export function Work({ onOpenCase }: { onOpenCase: (index: number) => void }) {
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {CASE_STUDIES.map((cs, i) => {
+          {cases.map((cs, i) => {
             const c = cs[lang];
             return (
               <article
-                key={cs.tag}
+                key={`${cs.tag}-${i}`}
                 className="cal-shadow group flex flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
               >
                 {cs.image.kind === 'ui' ? (
                   <div className="cal-ui-stage relative aspect-[4/3] overflow-hidden p-4">
-                    <TiltedUi size="sm" sizes="(min-width: 768px) 360px, 100vw" />
+                    <TiltedUi image={cs.image} size="sm" sizes="(min-width: 768px) 360px, 100vw" />
                   </div>
                 ) : (
                   <div className="relative aspect-[4/3] overflow-hidden bg-cal-200">
@@ -69,9 +69,17 @@ export function Work({ onOpenCase }: { onOpenCase: (index: number) => void }) {
   );
 }
 
-export function CaseModal({ index, onClose }: { index: number | null; onClose: () => void }) {
+export function CaseModal({
+  cases,
+  index,
+  onClose,
+}: {
+  cases: CaseStudy[];
+  index: number | null;
+  onClose: () => void;
+}) {
   const { lang, t } = useLang();
-  const cs = index === null ? null : CASE_STUDIES[index];
+  const cs = index === null ? null : (cases[index] ?? null);
 
   return (
     <Modal open={cs !== null} onClose={onClose} labelledBy="case-title">

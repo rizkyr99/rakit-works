@@ -10,15 +10,15 @@ import Process from './Process';
 import { ProfileModal, Team } from './Team';
 import Booking from './Booking';
 import Footer from './Footer';
-import type { EstScale, EstType } from '@/lib/copy';
+import type { CaseStudy, EstScale, EstType, TeamProfile } from '@/lib/copy';
 
 type Props = {
   email: string;
-  /** Team names from Keystatic, in card order (Rizky, engineer, retail partner). */
-  teamNames: (string | undefined)[];
+  cases: CaseStudy[];
+  team: TeamProfile[];
 };
 
-export default function SiteClient({ email, teamNames }: Props) {
+export default function SiteClient({ email, cases, team }: Props) {
   const [estType, setEstType] = useState<EstType>('software');
   const [estScale, setEstScale] = useState<EstScale>('s1');
   const [caseIndex, setCaseIndex] = useState<number | null>(null);
@@ -26,6 +26,10 @@ export default function SiteClient({ email, teamNames }: Props) {
 
   const closeCase = useCallback(() => setCaseIndex(null), []);
   const closeProfile = useCallback(() => setProfileIndex(null), []);
+
+  // The hero shows the first case study that has a product UI screenshot.
+  const featuredIndex = Math.max(0, cases.findIndex((c) => c.image.kind === 'ui'));
+  const featured = cases[featuredIndex];
 
   return (
     <LangProvider>
@@ -36,18 +40,19 @@ export default function SiteClient({ email, teamNames }: Props) {
           estScale={estScale}
           onEstType={setEstType}
           onEstScale={setEstScale}
-          onOpenFeatured={() => setCaseIndex(0)}
+          featured={featured}
+          onOpenFeatured={() => setCaseIndex(featuredIndex)}
         />
         <Services />
-        <Work onOpenCase={setCaseIndex} />
+        <Work cases={cases} onOpenCase={setCaseIndex} />
         <Process />
-        <Team names={teamNames} onOpenProfile={setProfileIndex} />
+        <Team team={team} onOpenProfile={setProfileIndex} />
         <Booking email={email} estType={estType} estScale={estScale} />
       </main>
       <Footer />
 
-      <CaseModal index={caseIndex} onClose={closeCase} />
-      <ProfileModal index={profileIndex} names={teamNames} onSelect={setProfileIndex} onClose={closeProfile} />
+      <CaseModal cases={cases} index={caseIndex} onClose={closeCase} />
+      <ProfileModal team={team} index={profileIndex} onSelect={setProfileIndex} onClose={closeProfile} />
     </LangProvider>
   );
 }

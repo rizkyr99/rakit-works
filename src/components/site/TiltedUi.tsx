@@ -1,12 +1,14 @@
 import Image from 'next/image';
-import { DASHBOARD_IMAGE } from '@/lib/copy';
+import type { CaseStudy } from '@/lib/copy';
 
 /** Real product screenshot in a small browser frame, tilted on a soft grey stage. */
 export default function TiltedUi({
+  image,
   url,
   size = 'lg',
   sizes,
 }: {
+  image: CaseStudy['image'];
   url?: string;
   size?: 'lg' | 'sm';
   sizes: string;
@@ -25,10 +27,10 @@ export default function TiltedUi({
         {url && <span className="font-mono text-[10px] text-cal-400">{url}</span>}
       </div>
       <Image
-        src={DASHBOARD_IMAGE.src}
-        alt={DASHBOARD_IMAGE.alt}
-        width={DASHBOARD_IMAGE.width}
-        height={DASHBOARD_IMAGE.height}
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
         sizes={sizes}
         priority={lg}
         className="block h-auto w-full object-cover object-left-top"
