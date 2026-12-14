@@ -24,6 +24,7 @@ type RawCase = {
   title: string;
   tag?: string;
   imageKind?: 'ui' | 'photo';
+  liveUrl?: string;
   image?: { alt?: string; url?: string; width?: number; height?: number } | null;
   cardTag?: LS;
   cardTime?: LS;
@@ -54,7 +55,7 @@ type RawMember = {
 const QUERY = groq`{
   "email": *[_id == "siteSettings"][0].email,
   "cases": *[_type == "caseStudy" && defined(image.asset)] | order(order asc) {
-    title, tag, imageKind, cardTag, cardTime, cardDesc, summary, metrics, bullets,
+    title, tag, imageKind, liveUrl, cardTag, cardTime, cardDesc, summary, metrics, bullets,
     "image": {
       "alt": image.alt,
       "url": image.asset->url,
@@ -103,6 +104,8 @@ function toCase(raw: RawCase): CaseStudy {
 
   return {
     tag: raw.tag || raw.title.toUpperCase(),
+    // Only https links reach the page, even if older data slipped past the Studio check.
+    liveUrl: raw.liveUrl?.startsWith('https://') ? raw.liveUrl : undefined,
     image: {
       // Sanity CDN resizes on the fly; cap the source so pages stay light.
       src: `${raw.image?.url}?w=${Math.min(width, 1600)}&auto=format`,

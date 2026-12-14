@@ -64,6 +64,7 @@ const en = {
     eyebrow: 'Selected Work',
     title: 'Recent client work.',
     readCase: 'Read case study',
+    visitLive: 'Visit live site',
     modalHint: 'Need something similar for your team?',
   },
   process: {
@@ -199,6 +200,7 @@ const id: Copy = {
     eyebrow: 'Karya Pilihan',
     title: 'Proyek klien terbaru.',
     readCase: 'Baca studi kasus',
+    visitLive: 'Kunjungi situs',
     modalHint: 'Butuh sistem serupa untuk tim Anda?',
   },
   process: {
@@ -339,6 +341,8 @@ type CaseText = {
 export type CaseStudy = {
   tag: string;
   image: { src: string; alt: string; width: number; height: number; kind: 'ui' | 'photo' };
+  /** Optional public link to the running product. */
+  liveUrl?: string;
   en: CaseText;
   id: CaseText;
 };

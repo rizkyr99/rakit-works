@@ -36,6 +36,13 @@ export const caseStudy = defineType({
       fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: 'liveUrl',
+      title: 'Live URL',
+      description: 'Optional. Public link to the running product, e.g. https://app.example.com',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }),
+    }),
     defineField({ name: 'cardTag', title: 'Card label', description: 'e.g. RETAIL · POS', type: 'localeString' }),
     defineField({ name: 'cardTime', title: 'Card duration', description: 'e.g. 3 WEEKS', type: 'localeString' }),
     defineField({ name: 'cardDesc', title: 'Card description', type: 'localeText' }),

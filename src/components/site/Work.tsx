@@ -51,14 +51,26 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
                     <h3 className="font-cal mb-2 text-[21px] text-cal-900">{c.title}</h3>
                     <p className="text-[13.5px] leading-[1.6] text-cal-500">{c.cardDesc}</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenCase(i)}
-                    className="mt-5 flex w-full items-center justify-between border-t border-cal-100 pt-4 text-[13px] font-semibold text-cal-900 transition-opacity hover:opacity-70"
-                  >
-                    <span>{t.work.readCase}</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-cal-100 pt-4 text-[13px] font-semibold text-cal-900">
+                    <button
+                      type="button"
+                      onClick={() => onOpenCase(i)}
+                      className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-70"
+                    >
+                      <span>{t.work.readCase}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    {cs.liveUrl && (
+                      <a
+                        href={cs.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-cal-200 bg-cal-50 px-2.5 py-1 text-[12px] font-medium text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
+                      >
+                        {t.work.visitLive} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
@@ -97,9 +109,21 @@ export function CaseModal({
             </button>
           </div>
           <div className="space-y-5 p-6">
-            <h3 id="case-title" className="font-cal text-[28px] leading-tight text-cal-900">
-              {cs[lang].title}
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 id="case-title" className="font-cal text-[28px] leading-tight text-cal-900">
+                {cs[lang].title}
+              </h3>
+              {cs.liveUrl && (
+                <a
+                  href={cs.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cal-btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-medium"
+                >
+                  {t.work.visitLive} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
             <p className="text-[14.5px] leading-[1.65] text-cal-500">{cs[lang].summary}</p>
 
             {cs.image.kind === 'ui' && (
