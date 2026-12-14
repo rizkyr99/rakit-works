@@ -18,7 +18,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
           <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.work.title}</h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-5 ${cases.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
           {cases.map((cs, i) => {
             const c = cs[lang];
             return (

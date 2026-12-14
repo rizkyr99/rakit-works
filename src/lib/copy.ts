@@ -441,52 +441,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
   },
-  {
-    tag: 'INTERNAL OPS · STUDIO KIT',
-    image: {
-      src: '/images/work/founder-ops.jpg',
-      alt: 'Founder desk and operations workspace',
-      width: 1200,
-      height: 900,
-      kind: 'photo',
-    },
-    en: {
-      cardTag: 'INTERNAL · OPS',
-      cardTime: '1–2 WEEKS',
-      cardDesc: 'Weekly cashflow, supplier purchase order board, and simple checklists for small teams.',
-      title: 'Founder Ops Workspace',
-      summary:
-        'Born from our own 3-founder operating rhythm and adapted for local business owners who want weekly cashflow clarity and supplier PO tracking without enterprise ERP overhead.',
-      metrics: [
-        { value: '1–2 wks', label: 'Custom setup' },
-        { value: '4 views', label: 'Core modules' },
-        { value: 'EN / ID', label: 'Bilingual UI' },
-      ],
-      bullets: [
-        'Weekly cashflow and 30-day purchasing overview',
-        'Supplier purchase order tracker from draft to received',
-        'Simple permission structure built for non-technical staff',
-      ],
-    },
-    id: {
-      cardTag: 'INTERNAL · OPS',
-      cardTime: '1–2 MINGGU',
-      cardDesc: 'Ringkasan kas mingguan, daftar PO supplier, dan checklist kerja sederhana untuk tim kecil.',
-      title: 'Founder Ops Workspace',
-      summary:
-        'Lahir dari ritme kerja tim 3 co-founder kami dan diadaptasi bagi pemilik UMKM yang membutuhkan visibilitas kas mingguan serta tracking PO supplier tanpa kerumitan ERP.',
-      metrics: [
-        { value: '1–2 mgg', label: 'Setup kustom' },
-        { value: '4 modul', label: 'Tampilan inti' },
-        { value: 'EN / ID', label: 'UI EN / ID' },
-      ],
-      bullets: [
-        'Ringkasan arus kas mingguan dan belanja 30 hari',
-        'Tracking PO supplier dari draf hingga barang diterima',
-        'Struktur izin sederhana bagi staf non-teknis',
-      ],
-    },
-  },
 ];
 
 /* ------------------------------------------------------------------ */
