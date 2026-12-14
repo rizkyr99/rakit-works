@@ -11,7 +11,7 @@ const stroke = {
 };
 
 /** Rakit Works mark: three slanted planks lashed by one diagonal. */
-export function LogoMark({ className = 'w-7 h-7', fg = '#101010', cut = '#F7F7F7' }: IconProps & { fg?: string; cut?: string }) {
+export function LogoMark({ className = 'w-7 h-7', fg = 'rgb(var(--cal-900))', cut = 'rgb(var(--cal-100))' }: IconProps & { fg?: string; cut?: string }) {
   return (
     <svg className={`shrink-0 ${className}`} viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path d="M5 6H25L22 10.5H2L5 6Z" fill={fg} />

@@ -1,6 +1,10 @@
 import type { Config } from 'tailwindcss';
 
+/** Neutral palette comes from CSS variables (globals.css), so `.dark` can flip it in one place. */
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: 'class',
   content: ['./src/components/**/*.{js,ts,jsx,tsx,mdx}', './src/app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
@@ -10,17 +14,19 @@ const config: Config = {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
+        // `white` is the card surface: white in light mode, near-black in dark mode.
+        white: v('white'),
         cal: {
-          50: '#FAFAFA',
-          100: '#F7F7F7',
-          200: '#E1E2E3',
-          300: '#C0C2C4',
-          400: '#858585',
-          500: '#575757',
-          600: '#424242',
-          700: '#343434',
-          800: '#242424',
-          900: '#101010',
+          50: v('cal-50'),
+          100: v('cal-100'),
+          200: v('cal-200'),
+          300: v('cal-300'),
+          400: v('cal-400'),
+          500: v('cal-500'),
+          600: v('cal-600'),
+          700: v('cal-700'),
+          800: v('cal-800'),
+          900: v('cal-900'),
         },
       },
     },

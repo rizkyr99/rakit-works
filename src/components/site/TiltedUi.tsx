@@ -25,11 +25,11 @@ export default function TiltedUi({
       // Phone is taller than the stage on purpose: the stage crops its lower half, like a close-up.
       <div className="flex h-full items-start justify-center pt-[4%]">
         <div
-          className={`cal-ui-tilted-portrait relative aspect-[9/19] shrink-0 overflow-hidden rounded-[26px] border-[6px] border-cal-900 bg-white ${
+          className={`cal-ui-tilted-portrait relative aspect-[9/19] shrink-0 overflow-hidden rounded-[26px] border-[6px] border-neutral-900 bg-white ${
             lg ? 'w-[46%]' : 'w-[56%]'
           }`}
         >
-          <div className="absolute left-1/2 top-1.5 z-10 h-1.5 w-[30%] -translate-x-1/2 rounded-full bg-cal-900" />
+          <div className="absolute left-1/2 top-1.5 z-10 h-1.5 w-[30%] -translate-x-1/2 rounded-full bg-neutral-900" />
           <Image
             src={image.src}
             alt={image.alt}

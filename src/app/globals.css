@@ -2,9 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/* Theme: one neutral scale (RGB channels). Dark mode flips it.        */
+/* ------------------------------------------------------------------ */
 @layer base {
+  :root {
+    color-scheme: light;
+    --white: 255 255 255;
+    --cal-50: 250 250 250;
+    --cal-100: 247 247 247;
+    --cal-200: 225 226 227;
+    --cal-300: 192 194 196;
+    --cal-400: 133 133 133;
+    --cal-500: 87 87 87;
+    --cal-600: 66 66 66;
+    --cal-700: 52 52 52;
+    --cal-800: 36 36 36;
+    --cal-900: 16 16 16;
+    --stage-glow: 255 255 255;
+    --stage-a: 236 236 237;
+    --stage-b: 223 223 226;
+    --shadow: 16 16 16;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --white: 24 24 26;
+    --cal-50: 30 30 32;
+    --cal-100: 14 14 15;
+    --cal-200: 44 44 47;
+    --cal-300: 66 66 70;
+    --cal-400: 120 120 124;
+    --cal-500: 150 150 154;
+    --cal-600: 180 180 184;
+    --cal-700: 205 205 208;
+    --cal-800: 228 228 231;
+    --cal-900: 245 245 246;
+    --stage-glow: 60 60 66;
+    --stage-a: 32 32 35;
+    --stage-b: 22 22 24;
+    --shadow: 0 0 0;
+  }
+
   body {
     @apply bg-cal-100 font-sans text-cal-900 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
@@ -19,35 +61,35 @@
   }
 
   .cal-btn-primary {
-    background-color: #101010;
-    color: #ffffff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(16, 16, 16, 0.16);
+    background-color: rgb(var(--cal-900));
+    color: rgb(var(--white));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(var(--shadow) / 0.16);
     transition: background-color 0.15s ease;
   }
   .cal-btn-primary:hover {
-    background-color: #242424;
+    background-color: rgb(var(--cal-800));
   }
   .cal-btn-primary:disabled {
     opacity: 0.6;
   }
 
   .cal-btn-secondary {
-    background-color: #ffffff;
-    color: #101010;
-    border: 1px solid #e1e2e3;
-    box-shadow: 0 1px 2px rgba(16, 16, 16, 0.04);
+    background-color: rgb(var(--white));
+    color: rgb(var(--cal-900));
+    border: 1px solid rgb(var(--cal-200));
+    box-shadow: 0 1px 2px rgb(var(--shadow) / 0.04);
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .cal-btn-secondary:hover {
-    background-color: #fafafa;
-    border-color: #c0c2c4;
+    background-color: rgb(var(--cal-50));
+    border-color: rgb(var(--cal-300));
   }
 
   /* Soft grey stage that holds a tilted product screenshot */
   .cal-ui-stage {
     background:
-      radial-gradient(90% 80% at 20% 10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
-      linear-gradient(135deg, #ececed 0%, #dfdfe2 100%);
+      radial-gradient(90% 80% at 20% 10%, rgb(var(--stage-glow) / 0.92) 0%, rgb(var(--stage-glow) / 0) 60%),
+      linear-gradient(135deg, rgb(var(--stage-a)) 0%, rgb(var(--stage-b)) 100%);
     perspective: 1000px;
   }
 
@@ -164,7 +206,7 @@ button:hover .rw-arrow,
 }
 .rw-lift:hover {
   transform: translateY(-3px);
-  border-color: #c0c2c4;
+  border-color: rgb(var(--cal-300));
   box-shadow: 0 2px 4px rgba(16, 16, 16, 0.04), 0 18px 36px -12px rgba(16, 16, 16, 0.14);
 }
 

@@ -13,6 +13,7 @@ const en = {
     book: 'Contact',
     cta: 'Let’s talk',
     menu: 'Toggle menu',
+    theme: 'Switch light / dark mode',
   },
   hero: {
     title: 'Building the tools, brand and habits a business grows on.',
@@ -136,6 +137,7 @@ const id: Copy = {
     book: 'Kontak',
     cta: 'Ngobrol yuk',
     menu: 'Buka menu',
+    theme: 'Ganti mode terang / gelap',
   },
   hero: {
     title: 'Merakit alat, brand, dan cara kerja untuk bisnis yang tumbuh.',

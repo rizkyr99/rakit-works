@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from './LangContext';
 import { LogoMark, MenuIcon } from './Icons';
+import ThemeToggle from './ThemeToggle';
 import type { Lang } from '@/lib/copy';
 
 export default function Header() {
@@ -88,6 +89,8 @@ export default function Header() {
               </button>
             ))}
           </div>
+
+          <ThemeToggle label={t.nav.theme} />
 
           <a
             href="#booking"

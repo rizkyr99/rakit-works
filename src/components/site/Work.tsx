@@ -134,10 +134,10 @@ export function CaseModal({
                 // Portrait screenshot: show it inside a phone frame on the grey stage.
                 <div className="cal-ui-stage flex justify-center overflow-hidden rounded-xl border border-cal-200 py-6">
                   <div
-                    className="relative w-[min(260px,60vw)] overflow-hidden rounded-[30px] border-[7px] border-cal-900 bg-white shadow-[0_24px_48px_-16px_rgba(16,16,16,0.35)]"
+                    className="relative w-[min(260px,60vw)] overflow-hidden rounded-[30px] border-[7px] border-neutral-900 bg-white shadow-[0_24px_48px_-16px_rgba(16,16,16,0.35)]"
                     style={{ aspectRatio: `${cs.image.width} / ${cs.image.height}`, maxHeight: '62vh' }}
                   >
-                    <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[34%] -translate-x-1/2 rounded-full bg-cal-900" />
+                    <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[34%] -translate-x-1/2 rounded-full bg-neutral-900" />
                     <Image
                       src={cs.image.src}
                       alt={cs.image.alt}

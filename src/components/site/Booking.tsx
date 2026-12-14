@@ -142,7 +142,7 @@ export default function Booking({ email }: { email: string }) {
               <div>
                 <div className="mb-4 flex items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cal-900 p-1.5">
-                    <LogoMark className="h-full w-full" fg="#FFFFFF" cut="#101010" />
+                    <LogoMark className="h-full w-full" fg="rgb(var(--white))" cut="rgb(var(--cal-900))" />
                   </span>
                   <div>
                     <p className="text-[14px] font-semibold text-cal-900">{t.booking.hostName}</p>
@@ -313,7 +313,7 @@ export default function Booking({ email }: { email: string }) {
                 {(status.kind === 'ok' || status.kind === 'error') && (
                   <p
                     role={status.kind === 'error' ? 'alert' : 'status'}
-                    className={`flex items-start gap-1.5 text-[13px] ${status.kind === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}
+                    className={`flex items-start gap-1.5 text-[13px] ${status.kind === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}
                   >
                     {status.kind === 'ok' && <CheckIcon className="rw-pop mt-px h-3.5 w-3.5 shrink-0" />}
                     <span>{status.msg}</span>

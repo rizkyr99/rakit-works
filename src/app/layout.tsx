@@ -18,6 +18,9 @@ const calSans = Cal_Sans({
   adjustFontFallback: false,
 });
 
+// Saved choice wins; otherwise follow the device. Static string, no user input.
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
+
 export const metadata: Metadata = {
   title: 'Rakit Works | Tech, Brand & Business Studio',
   description:
@@ -31,7 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${calSans.variable} scroll-smooth`}>
+    <html lang="id" className={`${inter.variable} ${calSans.variable} scroll-smooth`} suppressHydrationWarning>
+      <head>
+        {/* Set the theme before the first paint, so dark mode never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="selection:bg-cal-900 selection:text-white">
         {/* Without JavaScript, show content that would otherwise wait for the scroll reveal. */}
         <noscript>
