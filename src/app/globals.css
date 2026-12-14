@@ -62,14 +62,15 @@
     box-shadow: -10px 26px 46px -10px rgba(16, 16, 16, 0.22), 0 0 0 1px rgba(16, 16, 16, 0.1);
   }
 
-  /* Portrait (phone) screenshots: gentle tilt, no zoom, whole screen visible */
+  /* Portrait (phone) screenshots: zoomed close-up, bottom cropped by the stage */
   .cal-ui-tilted-portrait {
-    transform: rotateX(6deg) rotateY(-14deg) rotateZ(-2deg);
+    transform: translate3d(4%, 6%, 0) scale(1.12) rotateX(8deg) rotateY(-12deg) rotateZ(-4deg);
+    transform-origin: 50% 0%;
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
     box-shadow: -16px 22px 40px -10px rgba(16, 16, 16, 0.22);
   }
   .group:hover .cal-ui-tilted-portrait {
-    transform: rotateX(2deg) rotateY(-5deg) rotateZ(-1deg) scale(1.03);
+    transform: translate3d(2%, 3%, 0) scale(1.16) rotateX(3deg) rotateY(-5deg) rotateZ(-2deg);
   }
 
   .cal-img-zoom {
