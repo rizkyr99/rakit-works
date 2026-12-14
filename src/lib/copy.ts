@@ -485,8 +485,8 @@ export const TEAM_PROFILES: TeamProfile[] = [
       id: 'Full-stack engineer di perusahaan tambang skala enterprise, membangun modul untuk super app perusahaan, seperti penjualan batu bara dan distribusi kereta.',
     },
     tags: {
-      en: ['Business Systems', 'Integrations', 'Web & Mobile'],
-      id: ['Sistem Bisnis', 'Integrasi', 'Web & Mobile'],
+      en: ['Enterprise Apps', 'System Integration', 'Web & Mobile'],
+      id: ['Aplikasi Enterprise', 'Integrasi Sistem', 'Web & Mobile'],
     },
     loc: { en: 'South Sumatra, Indonesia · EN / ID', id: 'Sumatera Selatan, Indonesia · EN / ID' },
     links: [
