@@ -14,6 +14,8 @@ const calSans = Cal_Sans({
   weight: '400',
   variable: '--font-cal',
   display: 'swap',
+  // Next.js has no fallback metrics for Cal Sans; skip the auto fallback to silence the warning.
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
