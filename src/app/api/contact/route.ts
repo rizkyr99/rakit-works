@@ -1,31 +1,53 @@
 import { NextResponse } from 'next/server';
 import { BOOKING_SLOTS } from '@/lib/copy';
 import { isValidContact } from '@/lib/validate';
+import { saveToSanity, sendEmail, type Inquiry } from '@/lib/inquiries';
 
 const clean = (v: unknown, max = 200) => String(v ?? '').trim().slice(0, max);
 
-/** Receives a discovery-call request from the booking widget. */
+/**
+ * Receives a message from the contact form, then emails the team and saves it in Sanity.
+ * It succeeds when at least one of the two works, so a message is never silently lost.
+ */
 export async function POST(request: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const name = clean(body?.name, 120);
-    const contact = clean(body?.contact, 120);
-    const date = clean(body?.date, 10);
-    const slot = clean(body?.slot, 20);
-    const plan = clean(body?.plan, 40);
-    const lang = body?.lang === 'en' ? 'en' : 'id';
-
-    const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date));
-
-    if (!name || !isValidContact(contact) || !dateOk || !BOOKING_SLOTS.includes(slot)) {
-      return NextResponse.json({ ok: false, error: 'Invalid booking fields.' }, { status: 400 });
-    }
-
-    // Production hook: send this to email (Resend, Postmark, SMTP) or WhatsApp using process.env secrets.
-    console.info('[Rakit Works Booking]', { name, contact, date, slot, plan, lang });
-
-    return NextResponse.json({ ok: true });
+    body = await request.json();
   } catch {
-    return NextResponse.json({ ok: false, error: 'Unable to process request.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'Invalid request.' }, { status: 400 });
   }
+
+  // Honeypot: real visitors never see or fill this field; bots often do. Pretend it worked.
+  if (clean(body?.website)) return NextResponse.json({ ok: true });
+
+  const inquiry: Inquiry = {
+    name: clean(body?.name, 120),
+    contact: clean(body?.contact, 120),
+    date: clean(body?.date, 10),
+    slot: clean(body?.slot, 20),
+    lang: body?.lang === 'en' ? 'en' : 'id',
+  };
+
+  const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(inquiry.date) && !Number.isNaN(Date.parse(inquiry.date));
+  if (!inquiry.name || !isValidContact(inquiry.contact) || !dateOk || !BOOKING_SLOTS.includes(inquiry.slot)) {
+    return NextResponse.json({ ok: false, error: 'Invalid booking fields.' }, { status: 400 });
+  }
+
+  const [saved, emailed] = await Promise.allSettled([saveToSanity(inquiry), sendEmail(inquiry)]);
+  const ok = (r: PromiseSettledResult<boolean>) => r.status === 'fulfilled' && r.value;
+  for (const [what, r] of [['sanity', saved], ['email', emailed]] as const) {
+    if (r.status === 'rejected') console.error(`[contact] ${what} failed`, r.reason);
+  }
+
+  if (ok(saved) || ok(emailed)) return NextResponse.json({ ok: true });
+
+  // Neither delivery is set up (e.g. local dev without keys): keep the old log so nothing is lost.
+  const nothingConfigured =
+    saved.status === 'fulfilled' && !saved.value && emailed.status === 'fulfilled' && !emailed.value;
+  if (nothingConfigured) {
+    console.warn('[contact] no delivery configured; logging only', inquiry);
+    return NextResponse.json({ ok: true });
+  }
+
+  return NextResponse.json({ ok: false, error: 'Could not deliver the message.' }, { status: 502 });
 }

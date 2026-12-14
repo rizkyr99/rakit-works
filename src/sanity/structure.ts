@@ -12,4 +12,12 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem('caseStudy').title('Case Studies'),
       S.documentTypeListItem('teamMember').title('Team'),
+      S.divider(),
+      S.listItem()
+        .title('Inquiries')
+        .child(
+          S.documentTypeList('inquiry')
+            .title('Inquiries')
+            .defaultOrdering([{ field: 'receivedAt', direction: 'desc' }])
+        ),
     ]);

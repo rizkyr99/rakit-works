@@ -39,6 +39,8 @@ export default function Booking({ email }: { email: string }) {
   const [slot, setSlot] = useState(BOOKING_SLOTS[1]);
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
+  /** Honeypot: hidden from people, filled in by many bots. */
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [copied, setCopied] = useState(false);
 
@@ -110,7 +112,7 @@ export default function Booking({ email }: { email: string }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: n, contact: c, date: selected, slot, lang }),
+        body: JSON.stringify({ name: n, contact: c, date: selected, slot, lang, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus({ kind: 'ok', msg: t.booking.booked(n, selectedLabel, slot) });
@@ -269,6 +271,16 @@ export default function Booking({ email }: { email: string }) {
               </div>
 
               <form onSubmit={submit} noValidate className="space-y-2.5 border-t border-cal-200 pt-3">
+                <input
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-px w-px opacity-0"
+                />
                 <input
                   type="text"
                   value={name}
