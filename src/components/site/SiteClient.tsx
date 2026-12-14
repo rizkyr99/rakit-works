@@ -10,6 +10,7 @@ import Process from './Process';
 import { ProfileModal, Team } from './Team';
 import Booking from './Booking';
 import Footer from './Footer';
+import { useReveal } from './useReveal';
 import type { CaseStudy, TeamProfile } from '@/lib/copy';
 
 type Props = {
@@ -21,6 +22,8 @@ type Props = {
 export default function SiteClient({ email, cases, team }: Props) {
   const [caseIndex, setCaseIndex] = useState<number | null>(null);
   const [profileIndex, setProfileIndex] = useState<number | null>(null);
+
+  useReveal();
 
   const closeCase = useCallback(() => setCaseIndex(null), []);
   const closeProfile = useCallback(() => setProfileIndex(null), []);

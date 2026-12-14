@@ -32,7 +32,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${inter.variable} ${calSans.variable} scroll-smooth`}>
-      <body className="selection:bg-cal-900 selection:text-white">{children}</body>
+      <body className="selection:bg-cal-900 selection:text-white">
+        {/* Without JavaScript, show content that would otherwise wait for the scroll reveal. */}
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

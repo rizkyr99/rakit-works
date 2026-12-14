@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useLang } from './LangContext';
+import { delay } from './useReveal';
 import Modal from './Modal';
 import { CloseIcon, GlobeIcon, LinkedInIcon } from './Icons';
 import type { TeamProfile } from '@/lib/copy';
@@ -73,7 +74,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
   return (
     <section id="team" className="scroll-mt-16 border-t border-cal-200 bg-cal-100 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div data-reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.team.eyebrow}</p>
             <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.team.title}</h2>
@@ -81,7 +82,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
           <p className="max-w-xs text-[14px] text-cal-500">{t.team.sub}</p>
         </div>
 
-        <div className="mb-8 rounded-2xl border border-cal-200 bg-white px-5 py-4">
+        <div data-reveal className="mb-8 rounded-2xl border border-cal-200 bg-white px-5 py-4">
           <p className="text-[14px] leading-[1.6] text-cal-600 sm:text-[15px]">
             <span className="font-cal mr-1 text-[18px] text-cal-900">ra·kit</span>
             <span className="mr-1.5 font-mono text-[12.5px] text-cal-400">[v./n.]</span>
@@ -91,9 +92,9 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {team.map((p, i) => (
+            <div key={`${p.name.en}-${i}`} data-reveal style={delay(i, 100)}>
             <div
-              key={`${p.name.en}-${i}`}
-              className="cal-shadow group flex flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
+              className="rw-lift cal-shadow group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
             >
               <button
                 type="button"
@@ -125,7 +126,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
                     className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-cal-900 transition-opacity hover:opacity-70"
                   >
                     <span>{t.team.viewProfile}</span>
-                    <span aria-hidden="true">→</span>
+                    <span className="rw-arrow" aria-hidden="true">→</span>
                   </button>
                   {p.links && (
                     <div className="flex items-center gap-1.5">
@@ -146,6 +147,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
                 </div>
               </div>
               </div>
+            </div>
             </div>
           ))}
         </div>

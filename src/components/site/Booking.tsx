@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLang } from './LangContext';
-import { ChevronIcon, ClockIcon, GlobeIcon, LogoMark, VideoIcon } from './Icons';
+import { delay } from './useReveal';
+import { CheckIcon, ChevronIcon, ClockIcon, GlobeIcon, LogoMark, VideoIcon } from './Icons';
 import { BOOKING_SLOTS } from '@/lib/copy';
 import { isValidContact } from '@/lib/validate';
 
@@ -126,13 +127,13 @@ export default function Booking({ email }: { email: string }) {
   return (
     <section id="booking" className="scroll-mt-16 border-t border-cal-200 bg-white py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div data-reveal className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.booking.eyebrow}</p>
           <h2 className="font-cal mb-3 text-[34px] leading-[1.08] text-cal-900 sm:text-[46px]">{t.booking.title}</h2>
           <p className="text-[15px] text-cal-500">{t.booking.sub}</p>
         </div>
 
-        <div className="cal-shadow rounded-[24px] border border-cal-200 bg-white p-2 sm:p-3">
+        <div data-reveal style={delay(1)} className="cal-shadow rounded-[24px] border border-cal-200 bg-white p-2 sm:p-3">
           <div className="grid grid-cols-1 overflow-hidden rounded-[18px] border border-cal-200 bg-white lg:grid-cols-12">
             {/* Host panel */}
             <div className="flex flex-col justify-between space-y-6 border-b border-cal-200 bg-cal-50/40 p-6 lg:col-span-4 lg:border-b-0 lg:border-r">
@@ -230,7 +231,7 @@ export default function Booking({ email }: { email: string }) {
                         !open
                           ? 'cursor-default text-cal-300'
                           : active
-                            ? 'bg-cal-900 font-medium text-white'
+                            ? 'rw-selected bg-cal-900 font-medium text-white'
                             : 'bg-cal-100 font-medium text-cal-900 hover:bg-cal-200'
                       }`}
                     >
@@ -257,7 +258,7 @@ export default function Booking({ email }: { email: string }) {
                       }}
                       className={`w-full rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${
                         s === slot
-                          ? 'border-cal-900 bg-cal-900 text-white'
+                          ? 'rw-selected border-cal-900 bg-cal-900 text-white'
                           : 'border-cal-200 bg-white text-cal-700 hover:border-cal-900'
                       }`}
                     >
@@ -298,9 +299,10 @@ export default function Booking({ email }: { email: string }) {
                 {(status.kind === 'ok' || status.kind === 'error') && (
                   <p
                     role={status.kind === 'error' ? 'alert' : 'status'}
-                    className={`text-[12px] ${status.kind === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}
+                    className={`flex items-start gap-1.5 text-[12px] ${status.kind === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}
                   >
-                    {status.msg}
+                    {status.kind === 'ok' && <CheckIcon className="rw-pop mt-px h-3.5 w-3.5 shrink-0" />}
+                    <span>{status.msg}</span>
                   </p>
                 )}
                 <a

@@ -81,6 +81,155 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Motion: quiet and short. Everything below is off for reduced motion. */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --rw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Scroll reveal (SiteClient adds .is-visible once an element is in view) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--rw-ease), transform 0.7s var(--rw-ease);
+  transition-delay: var(--rw-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 2. Hero entrance on load */
+@keyframes rw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rw-rise {
+  animation: rw-rise 0.8s var(--rw-ease) both;
+  animation-delay: var(--rw-delay, 0ms);
+}
+
+/* 3. Featured screenshot follows the pointer (Hero sets --rw-tx / --rw-ty) */
+.cal-ui-stage[data-tilt]:hover .cal-ui-tilted {
+  transform: translate3d(5%, 7%, 0) scale(1.28) rotateX(calc(3deg + var(--rw-ty, 0deg)))
+    rotateY(calc(-4deg + var(--rw-tx, 0deg))) rotateZ(-1deg);
+  transition: transform 0.25s ease-out, box-shadow 0.4s ease;
+}
+
+/* 4. Buttons lift, press, and slide their arrow */
+.cal-btn-primary,
+.cal-btn-secondary {
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.2s var(--rw-ease), box-shadow 0.2s ease;
+}
+.cal-btn-primary:hover,
+.cal-btn-secondary:hover {
+  transform: translateY(-1px);
+}
+.cal-btn-primary:active,
+.cal-btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+.rw-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--rw-ease);
+}
+a:hover .rw-arrow,
+button:hover .rw-arrow,
+.group:hover .rw-arrow {
+  transform: translateX(3px);
+}
+
+/* 5. Cards lift on hover */
+.rw-lift {
+  transition: transform 0.35s var(--rw-ease), box-shadow 0.35s ease, border-color 0.2s ease;
+}
+.rw-lift:hover {
+  transform: translateY(-3px);
+  border-color: #c0c2c4;
+  box-shadow: 0 2px 4px rgba(16, 16, 16, 0.04), 0 18px 36px -12px rgba(16, 16, 16, 0.14);
+}
+
+/* 6. Popups fade and scale in */
+@keyframes rw-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rw-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+.rw-backdrop {
+  animation: rw-fade 0.2s ease both;
+}
+.rw-panel {
+  animation: rw-pop-in 0.28s var(--rw-ease) both;
+}
+
+/* 7. Language pill slides (Header sets --rw-pill-x) */
+.rw-pill {
+  transition: transform 0.3s var(--rw-ease);
+  transform: translateX(var(--rw-pill-x, 0));
+}
+
+/* 8. Picked day / slot and the sent check pop gently */
+@keyframes rw-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.rw-selected,
+.rw-pop {
+  animation: rw-pop 0.28s var(--rw-ease);
+}
+
+/* 9. Nav link for the section being read */
+.rw-nav-link {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rw-rise,
+  .rw-backdrop,
+  .rw-panel,
+  .rw-selected,
+  .rw-pop {
+    animation: none;
+  }
+  .cal-btn-primary,
+  .cal-btn-secondary,
+  .rw-lift,
+  .rw-arrow,
+  .rw-pill {
+    transition: none;
+    transform: none !important;
+  }
+  .cal-ui-stage[data-tilt]:hover .cal-ui-tilted {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cal-ui-tilted,
   .cal-ui-tilted-portrait,

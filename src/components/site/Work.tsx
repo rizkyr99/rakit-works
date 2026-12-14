@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useLang } from './LangContext';
+import { delay } from './useReveal';
 import Modal from './Modal';
 import TiltedUi from './TiltedUi';
 import { CheckIcon, CloseIcon } from './Icons';
@@ -13,7 +14,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
   return (
     <section id="work" className="scroll-mt-16 bg-cal-100 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.work.eyebrow}</p>
           <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.work.title}</h2>
           <p className="mt-2 text-[14.5px] text-cal-500">{t.work.sub}</p>
@@ -23,9 +24,9 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
           {cases.map((cs, i) => {
             const c = cs[lang];
             return (
+              <div key={`${cs.tag}-${i}`} data-reveal style={delay(i, 100)}>
               <article
-                key={`${cs.tag}-${i}`}
-                className="cal-shadow group flex flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
+                className="rw-lift cal-shadow group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-cal-200 bg-white"
               >
                 {cs.image.kind === 'ui' ? (
                   <div className="cal-ui-stage relative aspect-[4/3] overflow-hidden p-4">
@@ -59,7 +60,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
                       className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-70"
                     >
                       <span>{t.work.readCase}</span>
-                      <span aria-hidden="true">→</span>
+                      <span className="rw-arrow" aria-hidden="true">→</span>
                     </button>
                     {cs.liveUrl && (
                       <a
@@ -74,6 +75,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
                   </div>
                 </div>
               </article>
+              </div>
             );
           })}
         </div>

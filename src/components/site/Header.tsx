@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLang } from './LangContext';
 import { LogoMark, MenuIcon } from './Icons';
 import type { Lang } from '@/lib/copy';
@@ -8,6 +8,26 @@ import type { Lang } from '@/lib/copy';
 export default function Header() {
   const { lang, setLang, t } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  // Highlight the nav link of the section in the middle of the screen.
+  useEffect(() => {
+    const ids = ['services', 'work', 'process', 'team', 'booking'];
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    const onScroll = () => window.scrollY < 200 && setActive('');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   const links = [
     { href: '#services', label: t.nav.services },
@@ -29,27 +49,39 @@ export default function Header() {
           aria-label="Primary"
           className="hidden items-center gap-1 rounded-full border border-cal-200 bg-white px-1.5 py-1 text-[13px] font-medium text-cal-500 md:flex"
         >
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-cal-100 hover:text-cal-900"
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l) => {
+            const current = active === l.href.slice(1);
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={current ? 'true' : undefined}
+                className={`rw-nav-link rounded-full px-3.5 py-1.5 hover:bg-cal-100 hover:text-cal-900 ${
+                  current ? 'bg-cal-100 text-cal-900' : ''
+                }`}
+              >
+                {l.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="inline-flex items-center rounded-lg border border-cal-200 bg-white p-0.5 text-[12px] font-medium">
+          {/* Fixed-width buttons so the dark pill can slide between them */}
+          <div className="relative inline-flex items-center rounded-lg border border-cal-200 bg-white p-0.5 text-[12px] font-medium">
+            <span
+              aria-hidden="true"
+              className="rw-pill absolute left-0.5 top-0.5 h-[calc(100%-4px)] w-9 rounded-md bg-cal-900"
+              style={{ '--rw-pill-x': lang === 'en' ? '100%' : '0' } as React.CSSProperties}
+            />
             {(['id', 'en'] as Lang[]).map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
-                className={`rounded-md px-2.5 py-1 uppercase transition-colors ${
-                  lang === code ? 'bg-cal-900 text-white' : 'text-cal-500 hover:text-cal-900'
+                className={`relative z-10 w-9 rounded-md py-1 text-center uppercase transition-colors duration-300 ${
+                  lang === code ? 'text-white' : 'text-cal-500 hover:text-cal-900'
                 }`}
               >
                 {code}

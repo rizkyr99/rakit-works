@@ -36,7 +36,7 @@ export default function Modal({ open, onClose, labelledBy, maxWidth = 'max-w-3xl
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-cal-900/45 p-4 backdrop-blur-[2px]"
+      className="rw-backdrop fixed inset-0 z-50 flex items-center justify-center bg-cal-900/45 p-4 backdrop-blur-[2px]"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -45,7 +45,7 @@ export default function Modal({ open, onClose, labelledBy, maxWidth = 'max-w-3xl
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className={`cal-shadow max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-cal-200 bg-white outline-none ${maxWidth}`}
+        className={`rw-panel cal-shadow max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-cal-200 bg-white outline-none ${maxWidth}`}
       >
         {children}
       </div>
