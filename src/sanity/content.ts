@@ -166,11 +166,13 @@ export async function getSiteContent(): Promise<SiteContent> {
   if (!isSanityConfigured) return FALLBACK;
 
   try {
-    const client = createClient({ projectId, dataset, apiVersion, useCdn: true, perspective: 'published' });
+    // In dev, always read fresh data so Studio edits show on the next refresh.
+    const dev = process.env.NODE_ENV === 'development';
+    const client = createClient({ projectId, dataset, apiVersion, useCdn: !dev, perspective: 'published' });
     const data = await client.fetch<{ email?: string; cases: RawCase[]; team: RawMember[] }>(
       QUERY,
       {},
-      { next: { revalidate: REVALIDATE_SECONDS } }
+      dev ? { cache: 'no-store' } : { next: { revalidate: REVALIDATE_SECONDS } }
     );
 
     return {
