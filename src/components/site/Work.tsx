@@ -16,6 +16,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
         <div className="mb-12">
           <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.work.eyebrow}</p>
           <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.work.title}</h2>
+          <p className="mt-2 text-[14.5px] text-cal-500">{t.work.sub}</p>
         </div>
 
         <div className={`grid grid-cols-1 gap-5 ${cases.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
@@ -175,17 +176,6 @@ export function CaseModal({
                 </li>
               ))}
             </ul>
-
-            <div className="flex items-center justify-between gap-3 border-t border-cal-200 pt-4">
-              <span className="text-[12.5px] text-cal-400">{t.work.modalHint}</span>
-              <a
-                href="#booking"
-                onClick={onClose}
-                className="cal-btn-primary shrink-0 rounded-xl px-4 py-2 text-[13px] font-medium"
-              >
-                {t.nav.cta}
-              </a>
-            </div>
           </div>
         </>
       )}

@@ -10,7 +10,7 @@ import Process from './Process';
 import { ProfileModal, Team } from './Team';
 import Booking from './Booking';
 import Footer from './Footer';
-import type { CaseStudy, EstScale, EstType, TeamProfile } from '@/lib/copy';
+import type { CaseStudy, TeamProfile } from '@/lib/copy';
 
 type Props = {
   email: string;
@@ -19,8 +19,6 @@ type Props = {
 };
 
 export default function SiteClient({ email, cases, team }: Props) {
-  const [estType, setEstType] = useState<EstType>('software');
-  const [estScale, setEstScale] = useState<EstScale>('s1');
   const [caseIndex, setCaseIndex] = useState<number | null>(null);
   const [profileIndex, setProfileIndex] = useState<number | null>(null);
 
@@ -36,10 +34,6 @@ export default function SiteClient({ email, cases, team }: Props) {
       <Header />
       <main id="top">
         <Hero
-          estType={estType}
-          estScale={estScale}
-          onEstType={setEstType}
-          onEstScale={setEstScale}
           featured={featured}
           onOpenFeatured={() => setCaseIndex(featuredIndex)}
         />
@@ -47,7 +41,7 @@ export default function SiteClient({ email, cases, team }: Props) {
         <Work cases={cases} onOpenCase={setCaseIndex} />
         <Process />
         <Team team={team} onOpenProfile={setProfileIndex} />
-        <Booking email={email} estType={estType} estScale={estScale} />
+        <Booking email={email} />
       </main>
       <Footer />
 

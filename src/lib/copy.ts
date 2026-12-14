@@ -1,328 +1,5 @@
-export type Lang = 'en' | 'id';
-
-/* ------------------------------------------------------------------ */
-/* Page copy                                                           */
-/* ------------------------------------------------------------------ */
-
-const en = {
-  nav: {
-    services: 'Services',
-    work: 'Work',
-    process: 'Process',
-    team: 'Team',
-    book: 'Book a Call',
-    cta: 'Start a project',
-    menu: 'Toggle menu',
-  },
-  hero: {
-    title: 'Tech, brand, and ops for growing businesses.',
-    sub: 'Engineers and a business owner. We ship custom software and help shape your brand, marketing, and daily workflows.',
-    ctaPrimary: 'Book a 20-min call',
-    ctaSecondary: 'View real builds',
-  },
-  featured: {
-    tag: 'Featured Client Project',
-    name: 'Toko Utama & ATK SUKNI 2',
-    sub: 'Multi-branch inventory and cashier system. Shipped in 3 weeks.',
-    btn: 'Inspect full UI',
-  },
-  estimator: {
-    eyebrow: 'Scope Your Project',
-    title: 'How can our studio help?',
-    q1: 'What do you need help with?',
-    types: { software: 'Software & Web Apps', brand: 'Brand, Web & Marketing', ops: 'Business & Ops Support' },
-    q2: 'Current stage',
-    scales: { s1: '1 Location', s2: '2–5 Locations', s3: 'Team Ops' },
-    outLabel: 'Recommended Plan',
-    cta: 'Discuss this plan on a call →',
-  },
-  services: {
-    eyebrow: 'How We Help',
-    title: 'Engineering first, with practical brand and business support.',
-    items: [
-      {
-        label: '01 · SOFTWARE',
-        title: 'Custom Software & Web Apps',
-        desc: 'Web POS counters, multi-branch inventory, QR member check-ins, and internal tools that run smoothly on any laptop or tablet.',
-        meta: 'Working trial: 2–4 weeks',
-      },
-      {
-        label: '02 · BRAND & GROWTH',
-        title: 'Brand, Websites & Marketing',
-        desc: 'Clean visual identity, studio-grade websites, and practical digital marketing foundations so customers trust your business.',
-        meta: 'Launch ready: 1–2 weeks',
-      },
-      {
-        label: '03 · BUSINESS & OPS',
-        title: 'Business & Ops Consulting',
-        desc: 'Hands-on workflow cleanup, supplier PO tracking, and cashflow structure grounded in real retail store ownership.',
-        meta: 'Per phase or ongoing',
-      },
-    ],
-  },
-  work: {
-    eyebrow: 'Selected Work',
-    title: 'Recent client work.',
-    readCase: 'Read case study',
-    visitLive: 'Visit live site',
-    modalHint: 'Need something similar for your team?',
-  },
-  process: {
-    eyebrow: 'How We Work',
-    title: 'No long decks. Tested on your floor.',
-    sub: 'One of our three founders runs physical retail stores, so we skip long slide decks and focus on what actually helps during busy hours.',
-    steps: [
-      {
-        title: 'Understand the workflow',
-        desc: 'We look at how your staff handle sales, stock, or check-ins and fix the biggest slowdown first.',
-      },
-      {
-        title: 'Working system in 2–4 weeks',
-        desc: 'Runs on your existing laptop or tablet so your team can test it on daily transactions.',
-      },
-      {
-        title: 'Refine, train, and hand over',
-        desc: 'We trim extra steps based on staff feedback and hand over a system you own with no recurring lock-in.',
-      },
-    ],
-    imageAlt: 'Rakit Works studio workbench with laptop and thermal printer',
-    stats: [
-      { value: '3', label: 'Founders' },
-      { value: '2–4 wks', label: 'To working pilot' },
-      { value: 'EN / ID', label: 'EN / ID support' },
-    ],
-  },
-  team: {
-    eyebrow: 'The Team',
-    title: 'Meet the three founders.',
-    sub: 'You work directly with the people designing, building, and testing your software.',
-    definition: 'Indonesian: to assemble from components; a wooden raft lashed together to move as one.',
-    etymology: 'Etymology',
-    viewProfile: 'View full profile',
-    focusLabel: 'Focus Areas',
-    workLabel: 'Recent Studio Work',
-    principleLabel: 'Working principle',
-    close: 'Close profile',
-  },
-  booking: {
-    eyebrow: 'Work With Us',
-    title: 'Book a 20-minute call.',
-    sub: 'Tell us what is slowing down your software, brand, or daily operations. We will reply with a clear 2-week plan.',
-    hostName: 'Rakit Works Studio',
-    hostSub: '2 Engineers + 1 Business Owner',
-    cardTitle: 'Intro Call',
-    cardDesc: 'A 20-minute chat directly with our founders to map out a clear 2-week plan.',
-    duration: '20m',
-    channel: 'Google Meet / WhatsApp',
-    timezone: 'Asia/Jakarta (WIB)',
-    pickDay: 'Pick a day',
-    prevMonth: 'Previous month',
-    nextMonth: 'Next month',
-    weekdays: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
-    namePlaceholder: 'Your name',
-    contactPlaceholder: 'Email or WhatsApp',
-    confirm: 'Confirm Slot',
-    sending: 'Sending…',
-    copy: 'Copy',
-    copied: 'Copied',
-    booked: (name: string, day: string, slot: string) =>
-      `Thanks, ${name}. We got your request for ${day} at ${slot} and will confirm by email or WhatsApp.`,
-    errorFields: 'Please add your name and a valid email or WhatsApp number.',
-    errorServer: 'Could not send right now. Please email us directly.',
-  },
-  footer: {
-    note: 'Tech, brand & business studio · Indonesia',
-  },
-  modal: {
-    close: 'Close',
-  },
-};
-
-export type Copy = typeof en;
-
-const id: Copy = {
-  nav: {
-    services: 'Layanan',
-    work: 'Karya',
-    process: 'Proses',
-    team: 'Tim',
-    book: 'Jadwalkan Diskusi',
-    cta: 'Mulai proyek',
-    menu: 'Buka menu',
-  },
-  hero: {
-    title: 'Teknologi, brand, dan operasional untuk bisnis.',
-    sub: 'Dijalankan oleh engineer dan pemilik bisnis. Kami membangun software kustom sekaligus membantu branding, marketing, dan alur kerja harian.',
-    ctaPrimary: 'Diskusi 20 menit',
-    ctaSecondary: 'Lihat hasil kerja',
-  },
-  featured: {
-    tag: 'Proyek Klien Unggulan',
-    name: 'Toko Utama & ATK SUKNI 2',
-    sub: 'Sistem kasir dan inventaris multi-cabang. Rilis dalam 3 minggu.',
-    btn: 'Lihat tampilan penuh',
-  },
-  estimator: {
-    eyebrow: 'Petakan Kebutuhan',
-    title: 'Bagaimana studio kami bisa membantu?',
-    q1: 'Fokus yang dibutuhkan?',
-    types: { software: 'Software & Aplikasi Web', brand: 'Brand, Website & Marketing', ops: 'Konsultasi Bisnis & Ops' },
-    q2: 'Skala saat ini',
-    scales: { s1: '1 Cabang', s2: '2–5 Cabang', s3: 'Skala Tim' },
-    outLabel: 'Rekomendasi Kolaborasi',
-    cta: 'Bahas rencana ini →',
-  },
-  services: {
-    eyebrow: 'Layanan Studio',
-    title: 'Kuat di teknologi, siap membantu brand dan operasional bisnis.',
-    items: [
-      {
-        label: '01 · SOFTWARE',
-        title: 'Software & Aplikasi Web Kustom',
-        desc: 'Kasir web, stok multi-cabang, absensi QR member, dan sistem internal yang cepat di laptop maupun tablet.',
-        meta: 'Uji coba: 2–4 minggu',
-      },
-      {
-        label: '02 · BRAND & GROWTH',
-        title: 'Brand, Website & Marketing',
-        desc: 'Identitas visual yang rapi, website profesional, dan fondasi pemasaran digital agar bisnis Anda tampil lebih meyakinkan.',
-        meta: 'Rilis awal: 1–2 minggu',
-      },
-      {
-        label: '03 · BUSINESS & OPS',
-        title: 'Konsultasi Bisnis & Operasional',
-        desc: 'Pembenahan alur kerja toko, tracking PO supplier, dan struktur arus kas berdasarkan pengalaman mengelola ritel nyata.',
-        meta: 'Per tahap atau pendampingan',
-      },
-    ],
-  },
-  work: {
-    eyebrow: 'Karya Pilihan',
-    title: 'Proyek klien terbaru.',
-    readCase: 'Baca studi kasus',
-    visitLive: 'Kunjungi situs',
-    modalHint: 'Butuh sistem serupa untuk tim Anda?',
-  },
-  process: {
-    eyebrow: 'Cara Kami Bekerja',
-    title: 'Tanpa teori panjang. Langsung uji di lapangan.',
-    sub: 'Salah satu co-founder kami menjalankan toko ritel fisik, jadi kami langsung fokus pada hal yang benar-benar membantu saat jam ramai.',
-    steps: [
-      {
-        title: 'Pahami alur kerja',
-        desc: 'Kami melihat cara staf menangani kasir, stok, atau check-in, lalu membereskan hambatan terbesar terlebih dahulu.',
-      },
-      {
-        title: 'Sistem siap uji dalam 2–4 minggu',
-        desc: 'Langsung berjalan di laptop atau tablet yang sudah ada agar tim Anda bisa mencobanya pada transaksi harian.',
-      },
-      {
-        title: 'Sempurnakan, latih, dan serahkan',
-        desc: 'Kami rapikan alur dari masukan staf dan menyerahkan sistem yang sepenuhnya milik Anda tanpa biaya langganan mengikat.',
-      },
-    ],
-    imageAlt: 'Meja kerja studio Rakit Works dengan laptop dan printer termal',
-    stats: [
-      { value: '3', label: 'Co-Founder' },
-      { value: '2–4 mgg', label: 'Hingga pilot aktif' },
-      { value: 'EN / ID', label: 'Tersedia EN / ID' },
-    ],
-  },
-  team: {
-    eyebrow: 'Tim Kami',
-    title: 'Tim di balik Rakit Works.',
-    sub: 'Anda berdiskusi langsung dengan tim yang merancang, membangun, dan menguji sistem Anda.',
-    definition: 'Bahasa Indonesia: menyusun dari komponen terpisah; perahu kayu yang diikat menyatu agar melaju bersama.',
-    etymology: 'Etimologi',
-    viewProfile: 'Lihat profil lengkap',
-    focusLabel: 'Fokus Utama',
-    workLabel: 'Kontribusi Proyek',
-    principleLabel: 'Prinsip kerja',
-    close: 'Tutup profil',
-  },
-  booking: {
-    eyebrow: 'Mulai Diskusi',
-    title: 'Jadwalkan diskusi 20 menit.',
-    sub: 'Ceritakan kendala software, branding, atau operasional tim Anda. Kami siapkan rencana kerja 2 minggu yang jelas.',
-    hostName: 'Rakit Works Studio',
-    hostSub: '2 Engineer + 1 Pemilik Bisnis',
-    cardTitle: 'Diskusi Awal',
-    cardDesc: 'Obrolan 20 menit langsung bersama co-founder kami untuk memetakan langkah 2 minggu ke depan.',
-    duration: '20 mnt',
-    channel: 'Google Meet / WhatsApp',
-    timezone: 'Asia/Jakarta (WIB)',
-    pickDay: 'Pilih tanggal',
-    prevMonth: 'Bulan sebelumnya',
-    nextMonth: 'Bulan berikutnya',
-    weekdays: ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'],
-    namePlaceholder: 'Nama Anda',
-    contactPlaceholder: 'Email atau WhatsApp',
-    confirm: 'Konfirmasi Jadwal',
-    sending: 'Mengirim…',
-    copy: 'Salin',
-    copied: 'Tersalin',
-    booked: (name: string, day: string, slot: string) =>
-      `Terima kasih, ${name}. Permintaan untuk ${day} pukul ${slot} sudah kami terima dan akan dikonfirmasi via email atau WhatsApp.`,
-    errorFields: 'Mohon isi nama dan email atau nomor WhatsApp yang valid.',
-    errorServer: 'Gagal mengirim saat ini. Silakan email kami langsung.',
-  },
-  footer: {
-    note: 'Studio teknologi, brand & bisnis · Indonesia',
-  },
-  modal: {
-    close: 'Tutup',
-  },
-};
-
-export const COPY: Record<Lang, Copy> = { en, id };
-
-/* ------------------------------------------------------------------ */
-/* Estimator                                                           */
-/* ------------------------------------------------------------------ */
-
-export type EstType = 'software' | 'brand' | 'ops';
-export type EstScale = 's1' | 's2' | 's3';
-
-type Plan = { time: string; summary: string };
-
-export const EST_OUTPUTS: Record<EstType, Record<Lang, Record<EstScale, Plan>>> = {
-  software: {
-    en: {
-      s1: { time: '2 weeks', summary: 'Focused web app or POS pilot tested directly at your counter or front desk before scaling.' },
-      s2: { time: '3 weeks', summary: 'Multi-branch dashboard (like Toko Utama & ATK SUKNI 2) with branch switching and live inventory alerts.' },
-      s3: { time: '3–4 weeks', summary: 'Custom Next.js operational system with role permissions, supplier PO flow, and reporting.' },
-    },
-    id: {
-      s1: { time: '2 minggu', summary: 'Pilot aplikasi web atau kasir terfokus yang langsung diuji di meja operasional sebelum diperluas.' },
-      s2: { time: '3 minggu', summary: 'Dasbor multi-cabang (seperti Toko Utama & ATK SUKNI 2) dengan pindah cabang dan notifikasi stok.' },
-      s3: { time: '3–4 minggu', summary: 'Sistem operasional Next.js kustom dengan izin peran, alur PO supplier, dan laporan lengkap.' },
-    },
-  },
-  brand: {
-    en: {
-      s1: { time: '1–2 weeks', summary: 'Clean visual identity, logo mark, and a fast bilingual website so your business looks credible online.' },
-      s2: { time: '2 weeks', summary: 'Website refresh plus practical launch assets, Google Maps/search presence, and campaign landing pages.' },
-      s3: { time: '2–3 weeks', summary: 'Full brand, website, and digital marketing foundation paired with simple lead capture.' },
-    },
-    id: {
-      s1: { time: '1–2 minggu', summary: 'Identitas visual yang rapi, logo, dan website cepat EN / ID agar bisnis Anda tampil lebih meyakinkan.' },
-      s2: { time: '2 minggu', summary: 'Pembaruan website beserta materi peluncuran, profil bisnis online, dan halaman promosi.' },
-      s3: { time: '2–3 minggu', summary: 'Paket brand, website, dan fondasi marketing digital lengkap dengan alur penerimaan prospek.' },
-    },
-  },
-  ops: {
-    en: {
-      s1: { time: '1–2 weeks', summary: 'Practical workflow audit to untangle manual stock counts, daily cashflow, or staff handoffs.' },
-      s2: { time: '2–3 weeks', summary: 'Standardized SOPs, supplier tracking, and lightweight digital tools across multiple branches.' },
-      s3: { time: 'Ongoing', summary: 'Hands-on tech and business partner support from both our engineers and retail store operator.' },
-    },
-    id: {
-      s1: { time: '1–2 minggu', summary: 'Audit alur kerja praktis untuk merapikan hitung stok manual, arus kas harian, dan serah terima staf.' },
-      s2: { time: '2–3 minggu', summary: 'Standardisasi SOP, tracking supplier, dan alat kerja ringan untuk beberapa cabang sekaligus.' },
-      s3: { time: 'Berkelanjutan', summary: 'Pendampingan teknologi dan bisnis langsung bersama engineer serta praktisi toko ritel kami.' },
-    },
-  },
-};
+export { COPY, type Copy, type Lang } from './pageCopy';
+import type { Lang } from './pageCopy';
 
 /* ------------------------------------------------------------------ */
 /* Case studies                                                        */
@@ -356,42 +33,42 @@ export const DASHBOARD_IMAGE = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    tag: 'RETAIL · CLIENT CASE STUDY',
+    tag: 'RETAIL · PROJECT',
     image: { ...DASHBOARD_IMAGE, kind: 'ui' },
     en: {
-      cardTag: 'RETAIL · POS',
-      cardTime: '3 WEEKS',
-      cardDesc: 'Multi-branch dashboard replacing manual weekly stock counts across two stationery stores.',
+      cardTag: 'RETAIL · STOCK & CASHIER',
+      cardTime: '2 STORES',
+      cardDesc: 'A stock and cashier dashboard for two stationery stores, in one place.',
       title: 'Toko Utama & ATK SUKNI 2',
       summary:
-        'Two stationery branches were reconciling stock manually at the end of each week. Our studio built a unified Next.js dashboard that tracks real-time modal valuation, flags negative stock variance immediately, and lets the owner switch branches in one click.',
+        'Two stationery stores used to count stock by hand at the end of each week. We built one dashboard for both: it shows what is running low, what the stock is worth, and lets the owner move between stores in a click.',
       metrics: [
-        { value: '3 wks', label: 'Pilot delivery' },
-        { value: '2 stores', label: 'Unified view' },
-        { value: 'Rp 10.22M', label: 'Tracked est. profit' },
+        { value: '2 stores', label: 'One dashboard' },
+        { value: '1 click', label: 'To switch store' },
+        { value: 'Live', label: 'Low-stock alerts' },
       ],
       bullets: [
-        'Single-click branch switcher (Toko Utama, ATK SUKNI 2, Semua Toko)',
-        'Automated low-stock alerts flagging exact threshold variance (e.g. Cutter Kecil Joyko -10 pcs)',
-        'Real-time inventory valuation comparing Rp 20.09M modal vs. Rp 30.32M revenue potential',
+        'Switch between Toko Utama, ATK SUKNI 2, or see all stores together',
+        'Low-stock alerts that show how far each item is below its minimum',
+        'Stock value at cost next to its selling value, always up to date',
       ],
     },
     id: {
-      cardTag: 'RITEL · KASIR',
-      cardTime: '3 MINGGU',
-      cardDesc: 'Dasbor multi-cabang pengganti hitung stok manual mingguan di dua toko ATK.',
+      cardTag: 'RITEL · STOK & KASIR',
+      cardTime: '2 TOKO',
+      cardDesc: 'Dasbor stok dan kasir untuk dua toko ATK, dalam satu tempat.',
       title: 'Toko Utama & ATK SUKNI 2',
       summary:
-        'Dua cabang ATK sebelumnya merekonsiliasi stok secara manual tiap akhir pekan. Studio kami membangun dasbor Next.js terpadu yang memantau nilai modal secara langsung, menandai selisih stok minus seketika, dan memudahkan pindah cabang.',
+        'Dua toko ATK sebelumnya menghitung stok secara manual setiap akhir pekan. Kami membuat satu dasbor untuk keduanya: terlihat barang yang menipis, nilai stok, dan pemilik bisa pindah toko dengan sekali klik.',
       metrics: [
-        { value: '3 mgg', label: 'Rilis pilot' },
-        { value: '2 toko', label: 'Tampilan terpadu' },
-        { value: 'Rp 10,22 Jt', label: 'Estimasi profit' },
+        { value: '2 toko', label: 'Satu dasbor' },
+        { value: '1 klik', label: 'Pindah toko' },
+        { value: 'Langsung', label: 'Peringatan stok' },
       ],
       bullets: [
-        'Pindah cabang sekali klik (Toko Utama, ATK SUKNI 2, Semua Toko)',
-        'Peringatan stok menipis otomatis lengkap dengan selisih batas minimum',
-        'Valuasi stok langsung membandingkan modal Rp 20,09 Jt vs. potensi Rp 30,32 Jt',
+        'Pindah antara Toko Utama, ATK SUKNI 2, atau lihat semua toko sekaligus',
+        'Peringatan stok menipis lengkap dengan selisih dari batas minimum',
+        'Nilai stok modal berdampingan dengan nilai jualnya, selalu terbaru',
       ],
     },
   },

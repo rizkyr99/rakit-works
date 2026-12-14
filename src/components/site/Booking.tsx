@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLang } from './LangContext';
 import { ChevronIcon, ClockIcon, GlobeIcon, LogoMark, VideoIcon } from './Icons';
-import { BOOKING_SLOTS, type EstScale, type EstType } from '@/lib/copy';
+import { BOOKING_SLOTS } from '@/lib/copy';
 import { isValidContact } from '@/lib/validate';
 
 /** Number of upcoming weekdays offered for a call. */
@@ -27,7 +27,7 @@ function upcomingWeekdays(count: number): Date[] {
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'ok'; msg: string } | { kind: 'error'; msg: string };
 
-export default function Booking({ email, estType, estScale }: { email: string; estType: EstType; estScale: EstScale }) {
+export default function Booking({ email }: { email: string }) {
   const { lang, t } = useLang();
   const locale = lang === 'id' ? 'id-ID' : 'en-US';
 
@@ -109,7 +109,7 @@ export default function Booking({ email, estType, estScale }: { email: string; e
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: n, contact: c, date: selected, slot, plan: `${estType}/${estScale}`, lang }),
+        body: JSON.stringify({ name: n, contact: c, date: selected, slot, lang }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus({ kind: 'ok', msg: t.booking.booked(n, selectedLabel, slot) });
@@ -303,6 +303,12 @@ export default function Booking({ email, estType, estScale }: { email: string; e
                     {status.msg}
                   </p>
                 )}
+                <a
+                  href={`mailto:${email}`}
+                  className="block pt-1 text-center text-[12.5px] font-medium text-cal-500 hover:text-cal-900"
+                >
+                  {t.booking.orEmail}
+                </a>
               </form>
             </div>
           </div>

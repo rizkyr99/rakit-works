@@ -81,13 +81,12 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
           <p className="max-w-xs text-[14px] text-cal-500">{t.team.sub}</p>
         </div>
 
-        <div className="mb-8 flex flex-col justify-between gap-3 rounded-2xl border border-cal-200 bg-white px-5 py-4 sm:flex-row sm:items-center">
+        <div className="mb-8 rounded-2xl border border-cal-200 bg-white px-5 py-4">
           <p className="text-[14px] leading-[1.6] text-cal-600 sm:text-[15px]">
             <span className="font-cal mr-1 text-[18px] text-cal-900">ra·kit</span>
             <span className="mr-1.5 font-mono text-[12.5px] text-cal-400">[v./n.]</span>
             <span>{t.team.definition}</span>
           </p>
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-cal-400">{t.team.etymology}</span>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -253,18 +252,9 @@ export function ProfileModal({
               ))}
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-cal-200 bg-cal-50 p-4 sm:flex-row sm:items-center">
-              <div>
-                <p className="text-[12px] font-medium text-cal-900">{t.team.principleLabel}</p>
-                <p className="mt-0.5 text-[13px] text-cal-500">{p.principle[lang]}</p>
-              </div>
-              <a
-                href="#booking"
-                onClick={onClose}
-                className="cal-btn-primary shrink-0 rounded-xl px-4 py-2 text-center text-[13px] font-medium"
-              >
-                {t.nav.book}
-              </a>
+            <div className="rounded-xl border border-cal-200 bg-cal-50 p-4">
+              <p className="text-[12px] font-medium text-cal-900">{t.team.principleLabel}</p>
+              <p className="mt-0.5 text-[13px] text-cal-500">{p.principle[lang]}</p>
             </div>
           </div>
         </>
