@@ -1,22 +1,27 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/components/**/*.{js,ts,jsx,tsx,mdx}', './src/app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-plus-jakarta)', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        cal: ['var(--font-cal)', 'var(--font-inter)', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        canvas: '#FAFAFA',
-        ink: '#111111',
-        hairline: '#E5E5E5',
-        signal: '#FF4D00',
+        cal: {
+          50: '#FAFAFA',
+          100: '#F7F7F7',
+          200: '#E1E2E3',
+          300: '#C0C2C4',
+          400: '#858585',
+          500: '#575757',
+          600: '#424242',
+          700: '#343434',
+          800: '#242424',
+          900: '#101010',
+        },
       },
     },
   },

@@ -1,41 +1,36 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Cal_Sans, Inter } from 'next/font/google';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-plus-jakarta',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const calSans = Cal_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jetbrains-mono',
+  weight: '400',
+  variable: '--font-cal',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Rakit Works — Software Studio & Digital Workshop',
+  title: 'Rakit Works | Tech, Brand & Business Studio',
   description:
-    'Independent software studio in Indonesia led by engineers and business operators. Modular digital products, clear interfaces, and custom operational tools.',
+    'Engineers and a business owner. We ship custom software and help shape your brand, marketing, and daily workflows.',
   openGraph: {
-    title: 'Rakit Works — Assembled to Work',
-    description:
-      'Independent software studio in Indonesia building modular digital products, interfaces, and custom tools for real-world operations.',
+    title: 'Rakit Works | Tech, Brand & Business Studio',
+    description: 'Tech, brand, and ops for growing businesses in Indonesia.',
     type: 'website',
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetBrainsMono.variable} scroll-smooth`}>
-      <body className="font-sans bg-[#FAFAFA] text-[#111111] antialiased">{children}</body>
+    <html lang="id" className={`${inter.variable} ${calSans.variable} scroll-smooth`}>
+      <body className="selection:bg-cal-900 selection:text-white">{children}</body>
     </html>
   );
 }

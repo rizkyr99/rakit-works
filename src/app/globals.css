@@ -3,30 +3,76 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    background-color: #FAFAFA;
-    color: #111111;
+  body {
+    @apply bg-cal-100 font-sans text-cal-900 antialiased;
   }
 }
 
-.font-mono-tech {
-  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+@layer components {
+  .font-cal {
+    font-family: var(--font-cal), var(--font-inter), -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  .cal-shadow {
+    box-shadow: 0 1px 2px rgba(16, 16, 16, 0.04), 0 8px 24px -6px rgba(16, 16, 16, 0.06);
+  }
+
+  .cal-btn-primary {
+    background-color: #101010;
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(16, 16, 16, 0.16);
+    transition: background-color 0.15s ease;
+  }
+  .cal-btn-primary:hover {
+    background-color: #242424;
+  }
+  .cal-btn-primary:disabled {
+    opacity: 0.6;
+  }
+
+  .cal-btn-secondary {
+    background-color: #ffffff;
+    color: #101010;
+    border: 1px solid #e1e2e3;
+    box-shadow: 0 1px 2px rgba(16, 16, 16, 0.04);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .cal-btn-secondary:hover {
+    background-color: #fafafa;
+    border-color: #c0c2c4;
+  }
+
+  /* Soft grey stage that holds a tilted product screenshot */
+  .cal-ui-stage {
+    background:
+      radial-gradient(90% 80% at 20% 10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(135deg, #ececed 0%, #dfdfe2 100%);
+    perspective: 1000px;
+  }
+
+  .cal-ui-tilted {
+    transform: translate3d(8%, 10%, 0) scale(1.24) rotateX(8deg) rotateY(-10deg) rotateZ(-3deg);
+    transform-origin: 22% 18%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    box-shadow: -16px 22px 40px -10px rgba(16, 16, 16, 0.18), 0 0 0 1px rgba(16, 16, 16, 0.08);
+  }
+  .group:hover .cal-ui-tilted {
+    transform: translate3d(5%, 7%, 0) scale(1.28) rotateX(3deg) rotateY(-4deg) rotateZ(-1deg);
+    box-shadow: -10px 26px 46px -10px rgba(16, 16, 16, 0.22), 0 0 0 1px rgba(16, 16, 16, 0.1);
+  }
+
+  .cal-img-zoom {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .cal-img-zoom {
+    transform: scale(1.03);
+  }
 }
 
-.display-hero {
-  font-size: clamp(3.1rem, 11vw, 8.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-}
-
-.display-contact {
-  font-size: clamp(2.85rem, 8.5vw, 6.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-}
-
-.display-footer {
-  font-size: clamp(2.6rem, 11.4vw, 13rem);
-  line-height: 0.86;
-  letter-spacing: -0.05em;
+@media (prefers-reduced-motion: reduce) {
+  .cal-ui-tilted,
+  .cal-img-zoom {
+    transition: none;
+  }
 }
