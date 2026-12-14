@@ -18,7 +18,11 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: real visitors never see or fill this field; bots often do. Pretend it worked.
-  if (clean(body?.website)) return NextResponse.json({ ok: true });
+  // Named oddly on purpose so browser autofill never fills it.
+  if (clean(body?.rw_trap)) {
+    console.warn('[contact] honeypot filled, ignoring message');
+    return NextResponse.json({ ok: true });
+  }
 
   const inquiry: Inquiry = {
     name: clean(body?.name, 120),

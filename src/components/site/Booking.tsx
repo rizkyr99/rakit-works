@@ -40,7 +40,7 @@ export default function Booking({ email }: { email: string }) {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   /** Honeypot: hidden from people, filled in by many bots. */
-  const [website, setWebsite] = useState('');
+  const [trap, setTrap] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [copied, setCopied] = useState(false);
 
@@ -112,7 +112,7 @@ export default function Booking({ email }: { email: string }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: n, contact: c, date: selected, slot, lang, website }),
+        body: JSON.stringify({ name: n, contact: c, date: selected, slot, lang, rw_trap: trap }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus({ kind: 'ok', msg: t.booking.booked(n, selectedLabel, slot) });
@@ -273,11 +273,13 @@ export default function Booking({ email }: { email: string }) {
               <form onSubmit={submit} noValidate className="space-y-2.5 border-t border-cal-200 pt-3">
                 <input
                   type="text"
-                  name="website"
-                  value={website}
-                  onChange={(e) => setWebsite(e.target.value)}
+                  name="rw_trap"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
                   tabIndex={-1}
-                  autoComplete="off"
+                  autoComplete="one-time-code"
+                  data-1p-ignore
+                  data-lpignore="true"
                   aria-hidden="true"
                   className="absolute -left-[9999px] h-px w-px opacity-0"
                 />
