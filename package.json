@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "sanity:seed": "sanity exec scripts/seed-sanity.ts --with-user-token",
-    "sanity:update-team": "sanity exec scripts/update-team.ts --with-user-token"
+    "sanity:update-team": "sanity exec scripts/update-team.ts --with-user-token",
+    "sanity:update-cases": "sanity exec scripts/update-cases.ts --with-user-token"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
