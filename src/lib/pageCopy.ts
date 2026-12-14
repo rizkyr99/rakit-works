@@ -27,12 +27,12 @@ const en = {
     btn: 'View project',
   },
   offer: {
-    eyebrow: 'What we work on',
-    title: 'A few things we do well.',
+    eyebrow: 'Why Rakit Works',
+    title: 'What working with us feels like.',
     items: [
-      { title: 'Apps for daily work', desc: 'Web and mobile apps for selling, stock and routine tasks.' },
-      { title: 'Brand and websites', desc: 'A clear identity, and a site that says what you do.' },
-      { title: 'Tidier operations', desc: 'Workflows, supplier orders and cashflow, sorted out.' },
+      { title: 'Straight to the makers', desc: 'The people you talk to are the ones who build it.' },
+      { title: 'We think like owners', desc: 'One of us runs a business, so we watch cost and daily use.' },
+      { title: 'Small steps, early', desc: 'You see and try your app while it grows, not at the end.' },
     ],
     note: 'Not sure where to start? We’re happy to just listen.',
     cta: 'Tell us about it →',
@@ -78,11 +78,6 @@ const en = {
       { title: 'Hand over', desc: 'With training for your team, and code that is yours to keep.' },
     ],
     imageAlt: 'Rakit Works studio workbench with laptop and thermal printer',
-    stats: [
-      { value: '3', label: 'Founders' },
-      { value: 'Web & Mobile', label: 'Apps we build' },
-      { value: 'ID / EN', label: 'Languages' },
-    ],
   },
   team: {
     eyebrow: 'Team',
@@ -155,12 +150,12 @@ const id: Copy = {
     btn: 'Lihat proyek',
   },
   offer: {
-    eyebrow: 'Yang kami kerjakan',
-    title: 'Beberapa hal yang kami kuasai.',
+    eyebrow: 'Kenapa Rakit Works',
+    title: 'Seperti apa bekerja bersama kami.',
     items: [
-      { title: 'Aplikasi untuk kerja harian', desc: 'Aplikasi web dan mobile untuk penjualan, stok, dan tugas rutin.' },
-      { title: 'Brand dan website', desc: 'Identitas yang jelas, dan website yang menjelaskan usaha Anda.' },
-      { title: 'Operasional yang lebih rapi', desc: 'Alur kerja, pesanan supplier, dan arus kas yang tertata.' },
+      { title: 'Langsung dengan pembuatnya', desc: 'Orang yang Anda ajak bicara adalah yang mengerjakannya.' },
+      { title: 'Berpikir seperti pemilik', desc: 'Salah satu dari kami menjalankan usaha, jadi kami peduli biaya dan pemakaian harian.' },
+      { title: 'Bertahap, sejak awal', desc: 'Anda bisa melihat dan mencoba aplikasinya selama dibuat, bukan di akhir.' },
     ],
     note: 'Belum tahu mulai dari mana? Kami senang mendengarkan dulu.',
     cta: 'Ceritakan kebutuhan Anda →',
@@ -206,11 +201,6 @@ const id: Copy = {
       { title: 'Serahkan', desc: 'Dengan pelatihan untuk tim Anda, dan kode yang sepenuhnya milik Anda.' },
     ],
     imageAlt: 'Meja kerja studio Rakit Works dengan laptop dan printer termal',
-    stats: [
-      { value: '3', label: 'Co-Founder' },
-      { value: 'Web & Mobile', label: 'Aplikasi yang kami buat' },
-      { value: 'ID / EN', label: 'Bahasa' },
-    ],
   },
   team: {
     eyebrow: 'Tim',

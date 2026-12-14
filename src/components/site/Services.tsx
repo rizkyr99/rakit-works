@@ -13,7 +13,7 @@ export default function Services() {
     <section id="services" className="scroll-mt-16 border-y border-cal-200 bg-white py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div data-reveal className="mb-12 max-w-xl">
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.services.eyebrow}</p>
+          <p className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-cal-500">{t.services.eyebrow}</p>
           <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.services.title}</h2>
         </div>
 
@@ -27,11 +27,11 @@ export default function Services() {
                   <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-cal-200 bg-white text-cal-900">
                     <Icon />
                   </div>
-                  <p className="mb-1 font-mono text-[11.5px] text-cal-400">{item.label}</p>
+                  <p className="mb-1 font-mono text-[12.5px] text-cal-500">{item.label}</p>
                   <h3 className="font-cal mb-2 text-[22px] text-cal-900">{item.title}</h3>
-                  <p className="mb-5 text-[13.5px] leading-[1.6] text-cal-500">{item.desc}</p>
+                  <p className="mb-5 text-[15px] leading-[1.6] text-cal-600">{item.desc}</p>
                 </div>
-                <div className="border-t border-cal-200 pt-4 text-[12px] font-medium text-cal-600">{item.meta}</div>
+                <div className="border-t border-cal-200 pt-4 text-[13px] font-medium text-cal-600">{item.meta}</div>
               </div>
               </div>
             );

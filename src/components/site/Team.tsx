@@ -37,7 +37,7 @@ function Portrait({ p, badge, priority = false }: { p: TeamProfile; badge: strin
         </div>
       )}
       {badge && (
-        <span className="absolute left-3 top-3 rounded-md border border-cal-200 bg-white/90 px-2.5 py-1 font-mono text-[11px] text-cal-600 backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-md border border-cal-200 bg-white/90 px-2.5 py-1 font-mono text-[12px] text-cal-600 backdrop-blur">
           {badge}
         </span>
       )}
@@ -76,16 +76,16 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div data-reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
-            <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.team.eyebrow}</p>
+            <p className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-cal-500">{t.team.eyebrow}</p>
             <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.team.title}</h2>
           </div>
-          <p className="max-w-xs text-[14px] text-cal-500">{t.team.sub}</p>
+          <p className="max-w-xs text-[15px] text-cal-600">{t.team.sub}</p>
         </div>
 
         <div data-reveal className="mb-8 rounded-2xl border border-cal-200 bg-white px-5 py-4">
-          <p className="text-[14px] leading-[1.6] text-cal-600 sm:text-[15px]">
+          <p className="text-[15px] leading-[1.6] text-cal-600 sm:text-[15px]">
             <span className="font-cal mr-1 text-[18px] text-cal-900">ra·kit</span>
-            <span className="mr-1.5 font-mono text-[12.5px] text-cal-400">[v./n.]</span>
+            <span className="mr-1.5 font-mono text-[13.5px] text-cal-500">[v./n.]</span>
             <span>{t.team.definition}</span>
           </p>
         </div>
@@ -107,14 +107,14 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
               <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 <h3 className="font-cal text-[22px] text-cal-900">{p.name[lang]}</h3>
-                <p className="mb-3 mt-0.5 text-[13px] font-medium text-cal-500">{p.cardRole[lang]}</p>
-                <p className="text-[13.5px] leading-[1.6] text-cal-500">{p.cardBio[lang]}</p>
+                <p className="mb-3 mt-0.5 text-[14px] font-medium text-cal-600">{p.cardRole[lang]}</p>
+                <p className="text-[15px] leading-[1.6] text-cal-600">{p.cardBio[lang]}</p>
               </div>
 
               <div className="mt-6 space-y-4 border-t border-cal-100 pt-4">
                 <div className="flex flex-wrap gap-1.5">
                   {p.tags[lang].map((tag) => (
-                    <span key={tag} className="rounded bg-cal-100 px-2 py-0.5 text-[11.5px] text-cal-600">
+                    <span key={tag} className="rounded bg-cal-100 px-2 py-0.5 text-[12.5px] text-cal-600">
                       {tag}
                     </span>
                   ))}
@@ -123,7 +123,7 @@ export function Team({ team, onOpenProfile }: { team: TeamProfile[]; onOpenProfi
                   <button
                     type="button"
                     onClick={() => onOpenProfile(i)}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-cal-900 transition-opacity hover:opacity-70"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-cal-900 transition-opacity hover:opacity-70"
                   >
                     <span>{t.team.viewProfile}</span>
                     <span className="rw-arrow" aria-hidden="true">→</span>
@@ -183,7 +183,7 @@ export function ProfileModal({
                   role="tab"
                   aria-selected={i === index}
                   onClick={() => onSelect(i)}
-                  className={`rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                  className={`rounded-lg px-2.5 py-1 text-[13px] font-medium transition-colors ${
                     i === index ? 'bg-cal-900 text-white' : 'bg-cal-100 text-cal-600 hover:text-cal-900'
                   }`}
                 >
@@ -209,12 +209,12 @@ export function ProfileModal({
                   <h3 id="profile-name" className="font-cal text-[26px] leading-tight text-cal-900">
                     {p.name[lang]}
                   </h3>
-                  <span className="rounded-md border border-cal-200 bg-cal-100 px-2.5 py-0.5 font-mono text-[11px] text-cal-600">
+                  <span className="rounded-md border border-cal-200 bg-cal-100 px-2.5 py-0.5 font-mono text-[12px] text-cal-600">
                     {p.badge[lang]}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[14px] font-medium text-cal-500">{p.role[lang]}</p>
-                <p className="mt-0.5 text-[12px] text-cal-400">{p.loc[lang]}</p>
+                <p className="mt-0.5 text-[15px] font-medium text-cal-600">{p.role[lang]}</p>
+                <p className="mt-0.5 text-[13px] text-cal-500">{p.loc[lang]}</p>
                 {p.links && (
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     {p.links.map((lk) => (
@@ -223,7 +223,7 @@ export function ProfileModal({
                         href={lk.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-cal-200 bg-cal-100 px-2.5 py-1 text-[12px] font-medium text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-lg border border-cal-200 bg-cal-100 px-2.5 py-1 text-[13px] font-medium text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
                       >
                         {lk.label} <span aria-hidden="true">↗</span>
                       </a>
@@ -233,7 +233,7 @@ export function ProfileModal({
               </div>
             </div>
 
-            <p className="text-[14.5px] leading-[1.65] text-cal-600">{p.about[lang]}</p>
+            <p className="text-[16px] leading-[1.65] text-cal-600">{p.about[lang]}</p>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
@@ -241,8 +241,8 @@ export function ProfileModal({
                 { label: t.team.workLabel, items: p.work[lang] },
               ].map((block) => (
                 <div key={block.label} className="rounded-xl border border-cal-200 bg-cal-100 p-4">
-                  <p className="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-cal-400">{block.label}</p>
-                  <ul className="space-y-1.5 text-[13.5px] text-cal-800">
+                  <p className="mb-2.5 font-mono text-[12px] uppercase tracking-wider text-cal-500">{block.label}</p>
+                  <ul className="space-y-1.5 text-[15px] text-cal-800">
                     {block.items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cal-900" />
@@ -255,8 +255,8 @@ export function ProfileModal({
             </div>
 
             <div className="rounded-xl border border-cal-200 bg-cal-50 p-4">
-              <p className="text-[12px] font-medium text-cal-900">{t.team.principleLabel}</p>
-              <p className="mt-0.5 text-[13px] text-cal-500">{p.principle[lang]}</p>
+              <p className="text-[13px] font-medium text-cal-900">{t.team.principleLabel}</p>
+              <p className="mt-0.5 text-[14px] text-cal-600">{p.principle[lang]}</p>
             </div>
           </div>
         </>

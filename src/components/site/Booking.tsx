@@ -124,15 +124,15 @@ export default function Booking({ email }: { email: string }) {
   };
 
   const inputCls =
-    'w-full rounded-lg border border-cal-200 bg-white px-3 py-2 text-[13px] placeholder:text-cal-400 focus:border-cal-900 focus:outline-none';
+    'w-full rounded-lg border border-cal-200 bg-white px-3 py-2 text-[14px] placeholder:text-cal-400 focus:border-cal-900 focus:outline-none';
 
   return (
     <section id="booking" className="scroll-mt-16 border-t border-cal-200 bg-white py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div data-reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.booking.eyebrow}</p>
+          <p className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-cal-500">{t.booking.eyebrow}</p>
           <h2 className="font-cal mb-3 text-[34px] leading-[1.08] text-cal-900 sm:text-[46px]">{t.booking.title}</h2>
-          <p className="text-[15px] text-cal-500">{t.booking.sub}</p>
+          <p className="text-[16px] text-cal-600">{t.booking.sub}</p>
         </div>
 
         <div data-reveal style={delay(1)} className="cal-shadow rounded-[24px] border border-cal-200 bg-white p-2 sm:p-3">
@@ -145,20 +145,20 @@ export default function Booking({ email }: { email: string }) {
                     <LogoMark className="h-full w-full" fg="#FFFFFF" cut="#101010" />
                   </span>
                   <div>
-                    <p className="text-[13px] font-semibold text-cal-900">{t.booking.hostName}</p>
-                    <p className="text-[11.5px] text-cal-400">{t.booking.hostSub}</p>
+                    <p className="text-[14px] font-semibold text-cal-900">{t.booking.hostName}</p>
+                    <p className="text-[12.5px] text-cal-500">{t.booking.hostSub}</p>
                   </div>
                 </div>
                 <h3 className="font-cal mb-2 text-[22px] text-cal-900">{t.booking.cardTitle}</h3>
-                <p className="mb-5 text-[13px] leading-[1.6] text-cal-500">{t.booking.cardDesc}</p>
-                <div className="space-y-2.5 text-[13px] text-cal-600">
+                <p className="mb-5 text-[14px] leading-[1.6] text-cal-600">{t.booking.cardDesc}</p>
+                <div className="space-y-2.5 text-[14px] text-cal-600">
                   {[
                     { Icon: ClockIcon, text: t.booking.duration },
                     { Icon: VideoIcon, text: t.booking.channel },
                     { Icon: GlobeIcon, text: t.booking.timezone },
                   ].map(({ Icon, text }) => (
                     <div key={text} className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0 text-cal-400" />
+                      <Icon className="h-4 w-4 shrink-0 text-cal-500" />
                       <span>{text}</span>
                     </div>
                   ))}
@@ -168,10 +168,10 @@ export default function Booking({ email }: { email: string }) {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="cal-btn-secondary flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-[12.5px] font-medium"
+                  className="cal-btn-secondary flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13.5px] font-medium"
                 >
                   <span className="truncate">{email}</span>
-                  <span className="text-[11px] text-cal-400" aria-live="polite">
+                  <span className="text-[12px] text-cal-500" aria-live="polite">
                     {copied ? t.booking.copied : t.booking.copy}
                   </span>
                 </button>
@@ -182,7 +182,7 @@ export default function Booking({ email }: { email: string }) {
             <div className="border-b border-cal-200 p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1">
-                  <p className="text-[14px] font-semibold capitalize text-cal-900">{monthLabel || '\u00a0'}</p>
+                  <p className="text-[15px] font-semibold capitalize text-cal-900">{monthLabel || '\u00a0'}</p>
                   {(canPrev || canNext) && (
                     <div className="ml-2 flex items-center gap-1">
                       <button
@@ -206,14 +206,14 @@ export default function Booking({ email }: { email: string }) {
                     </div>
                   )}
                 </div>
-                <span className="text-[11.5px] text-cal-400">{t.booking.pickDay}</span>
+                <span className="text-[12.5px] text-cal-500">{t.booking.pickDay}</span>
               </div>
-              <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-cal-400">
+              <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[12px] font-medium text-cal-500">
                 {t.booking.weekdays.map((d) => (
                   <span key={d}>{d}</span>
                 ))}
               </div>
-              <div className="grid grid-cols-7 gap-1.5 text-center text-[13px]">
+              <div className="grid grid-cols-7 gap-1.5 text-center text-[14px]">
                 {cells.map((d, i) => {
                   if (!d) return <span key={`b${i}`} />;
                   const key = ymd(d);
@@ -247,7 +247,7 @@ export default function Booking({ email }: { email: string }) {
             {/* Slots + confirm */}
             <div className="flex flex-col justify-between bg-cal-50/50 p-6 lg:col-span-3">
               <div>
-                <p className="mb-3 text-[13.5px] font-semibold text-cal-900">{selectedLabel}</p>
+                <p className="mb-3 text-[15px] font-semibold text-cal-900">{selectedLabel}</p>
                 <div className="mb-4 space-y-2">
                   {BOOKING_SLOTS.map((s) => (
                     <button
@@ -258,7 +258,7 @@ export default function Booking({ email }: { email: string }) {
                         setSlot(s);
                         resetStatus();
                       }}
-                      className={`w-full rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${
+                      className={`w-full rounded-lg border px-3 py-2 text-[14px] font-medium transition-colors ${
                         s === slot
                           ? 'rw-selected border-cal-900 bg-cal-900 text-white'
                           : 'border-cal-200 bg-white text-cal-700 hover:border-cal-900'
@@ -306,14 +306,14 @@ export default function Booking({ email }: { email: string }) {
                 <button
                   type="submit"
                   disabled={status.kind === 'sending'}
-                  className="cal-btn-primary w-full rounded-lg py-2.5 text-[13px] font-medium"
+                  className="cal-btn-primary w-full rounded-lg py-2.5 text-[14px] font-medium"
                 >
                   {status.kind === 'sending' ? t.booking.sending : t.booking.confirm}
                 </button>
                 {(status.kind === 'ok' || status.kind === 'error') && (
                   <p
                     role={status.kind === 'error' ? 'alert' : 'status'}
-                    className={`flex items-start gap-1.5 text-[12px] ${status.kind === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}
+                    className={`flex items-start gap-1.5 text-[13px] ${status.kind === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}
                   >
                     {status.kind === 'ok' && <CheckIcon className="rw-pop mt-px h-3.5 w-3.5 shrink-0" />}
                     <span>{status.msg}</span>
@@ -321,7 +321,7 @@ export default function Booking({ email }: { email: string }) {
                 )}
                 <a
                   href={`mailto:${email}`}
-                  className="block pt-1 text-center text-[12.5px] font-medium text-cal-500 hover:text-cal-900"
+                  className="block pt-1 text-center text-[13.5px] font-medium text-cal-600 hover:text-cal-900"
                 >
                   {t.booking.orEmail}
                 </a>

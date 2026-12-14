@@ -15,9 +15,9 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
     <section id="work" className="scroll-mt-16 bg-cal-100 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div data-reveal className="mb-12">
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-cal-400">{t.work.eyebrow}</p>
+          <p className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-cal-500">{t.work.eyebrow}</p>
           <h2 className="font-cal text-[34px] leading-[1.08] text-cal-900 sm:text-[44px]">{t.work.title}</h2>
-          <p className="mt-2 text-[14.5px] text-cal-500">{t.work.sub}</p>
+          <p className="mt-2 text-[16px] text-cal-600">{t.work.sub}</p>
         </div>
 
         <div className={`grid grid-cols-1 gap-5 ${cases.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
@@ -46,14 +46,14 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <div className="mb-2 flex items-center justify-between font-mono text-[11.5px] text-cal-400">
+                    <div className="mb-2 flex items-center justify-between font-mono text-[12.5px] text-cal-500">
                       <span>{c.cardTag}</span>
                       <span>{c.cardTime}</span>
                     </div>
                     <h3 className="font-cal mb-2 text-[21px] text-cal-900">{c.title}</h3>
-                    <p className="text-[13.5px] leading-[1.6] text-cal-500">{c.cardDesc}</p>
+                    <p className="text-[15px] leading-[1.6] text-cal-600">{c.cardDesc}</p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-cal-100 pt-4 text-[13px] font-semibold text-cal-900">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-cal-100 pt-4 text-[14px] font-semibold text-cal-900">
                     <button
                       type="button"
                       onClick={() => onOpenCase(i)}
@@ -67,7 +67,7 @@ export function Work({ cases, onOpenCase }: { cases: CaseStudy[]; onOpenCase: (i
                         href={cs.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-cal-200 bg-cal-50 px-2.5 py-1 text-[12px] font-medium text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-lg border border-cal-200 bg-cal-50 px-2.5 py-1 text-[13px] font-medium text-cal-700 transition-colors hover:border-cal-900 hover:bg-cal-900 hover:text-white"
                       >
                         {t.work.visitLive} <span aria-hidden="true">↗</span>
                       </a>
@@ -101,7 +101,7 @@ export function CaseModal({
       {cs && (
         <>
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-cal-200 bg-white px-6 py-4">
-            <span className="font-mono text-[11.5px] uppercase tracking-wider text-cal-500">{cs.tag}</span>
+            <span className="font-mono text-[12.5px] uppercase tracking-wider text-cal-600">{cs.tag}</span>
             <button
               type="button"
               onClick={onClose}
@@ -121,13 +121,13 @@ export function CaseModal({
                   href={cs.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cal-btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-medium"
+                  className="cal-btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[14px] font-medium"
                 >
                   {t.work.visitLive} <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
-            <p className="text-[14.5px] leading-[1.65] text-cal-500">{cs[lang].summary}</p>
+            <p className="text-[16px] leading-[1.65] text-cal-600">{cs[lang].summary}</p>
 
             {cs.image.kind === 'ui' && (
               cs.image.height > cs.image.width ? (
@@ -165,12 +165,12 @@ export function CaseModal({
               {cs[lang].metrics.map((m) => (
                 <div key={m.label} className="rounded-xl border border-cal-200 bg-cal-100 p-3.5">
                   <p className="font-cal text-[22px] leading-none text-cal-900">{m.value}</p>
-                  <p className="mt-1 text-[11.5px] text-cal-500">{m.label}</p>
+                  <p className="mt-1 text-[12.5px] text-cal-600">{m.label}</p>
                 </div>
               ))}
             </div>
 
-            <ul className="space-y-2 text-[14px] text-cal-800">
+            <ul className="space-y-2 text-[15px] text-cal-800">
               {cs[lang].bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5">
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-cal-900" />

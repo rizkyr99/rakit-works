@@ -44,7 +44,7 @@ export default function TiltedUi({
   }
 
   return (
-    <div className="cal-ui-tilted w-full overflow-hidden rounded-xl bg-white">
+    <div className={`${lg ? 'cal-ui-tilted' : 'cal-ui-closeup'} w-full overflow-hidden rounded-xl bg-white`}>
       <div
         className={`flex items-center justify-between border-b border-cal-200 bg-cal-100 ${lg ? 'h-6 px-3' : 'h-5 px-2.5'}`}
       >
@@ -53,7 +53,7 @@ export default function TiltedUi({
             <span key={i} className={`rounded-full bg-cal-300 ${lg ? 'h-2 w-2' : 'h-1.5 w-1.5'}`} />
           ))}
         </div>
-        {url && <span className="font-mono text-[10px] text-cal-400">{url}</span>}
+        {url && <span className="font-mono text-[10px] text-cal-500">{url}</span>}
       </div>
       <Image
         src={image.src}

@@ -47,7 +47,7 @@ export default function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-cal-200 bg-white px-1.5 py-1 text-[13px] font-medium text-cal-500 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-cal-200 bg-white px-1.5 py-1 text-[14px] font-medium text-cal-600 md:flex"
         >
           {links.map((l) => {
             const current = active === l.href.slice(1);
@@ -68,7 +68,7 @@ export default function Header() {
 
         <div className="flex shrink-0 items-center gap-2">
           {/* Fixed-width buttons so the dark pill can slide between them */}
-          <div className="relative inline-flex items-center rounded-lg border border-cal-200 bg-white p-0.5 text-[12px] font-medium">
+          <div className="relative inline-flex items-center rounded-lg border border-cal-200 bg-white p-0.5 text-[13px] font-medium">
             <span
               aria-hidden="true"
               className="rw-pill absolute left-0.5 top-0.5 h-[calc(100%-4px)] w-9 rounded-md bg-cal-900"
@@ -81,7 +81,7 @@ export default function Header() {
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
                 className={`relative z-10 w-9 rounded-md py-1 text-center uppercase transition-colors duration-300 ${
-                  lang === code ? 'text-white' : 'text-cal-500 hover:text-cal-900'
+                  lang === code ? 'text-white' : 'text-cal-600 hover:text-cal-900'
                 }`}
               >
                 {code}
@@ -91,7 +91,7 @@ export default function Header() {
 
           <a
             href="#booking"
-            className="cal-btn-primary hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-medium sm:inline-flex"
+            className="cal-btn-primary hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[14px] font-medium sm:inline-flex"
           >
             {t.nav.cta}
           </a>
@@ -109,7 +109,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="space-y-2 border-t border-cal-200 bg-white px-5 py-3.5 text-[14px] font-medium text-cal-600 md:hidden">
+        <div className="space-y-2 border-t border-cal-200 bg-white px-5 py-3.5 text-[15px] font-medium text-cal-600 md:hidden">
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="block py-1 hover:text-cal-900">
               {l.label}
