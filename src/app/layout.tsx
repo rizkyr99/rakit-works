@@ -21,14 +21,25 @@ const calSans = Cal_Sans({
 // Saved choice wins; otherwise follow the device. Static string, no user input.
 const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
+const DESCRIPTION = 'Dari aplikasi yang dipakai tim setiap hari, sampai brand yang diingat pelanggan.';
+
 export const metadata: Metadata = {
+  // Makes the share image URL absolute, which WhatsApp and others need.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://rakit.works'),
   title: 'Rakit Works | Tech, Brand & Business Studio',
-  description:
-    'Engineers and a business owner. We ship custom software and help shape your brand, marketing, and daily workflows.',
+  description: DESCRIPTION,
   openGraph: {
     title: 'Rakit Works | Tech, Brand & Business Studio',
-    description: 'Tech, brand, and ops for growing businesses in Indonesia.',
+    description: DESCRIPTION,
+    url: '/',
+    siteName: 'Rakit Works',
+    locale: 'id_ID',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rakit Works | Tech, Brand & Business Studio',
+    description: DESCRIPTION,
   },
 };
 
