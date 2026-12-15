@@ -84,13 +84,14 @@ export default async function OgImage() {
           </div>
         </div>
 
-        {/* Right: tilted Tera dashboard, cropped by the edge like the hero */}
+        {/* Right: tilted Tera dashboard, zoomed on the stat cards so the numbers stay readable when small */}
         <div
           style={{
             position: 'absolute',
             left: 590,
             top: 96,
-            width: 760,
+            width: 720,
+            height: 560,
             display: 'flex',
             flexDirection: 'column',
             borderRadius: 18,
@@ -107,7 +108,17 @@ export default async function OgImage() {
             <div style={{ width: 11, height: 11, borderRadius: 99, background: '#C0C2C4' }} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={teraSrc} width={760} height={475} style={{ width: 760, height: 475 }} alt="" />
+          <div style={{ display: 'flex', overflow: 'hidden', flex: 1 }}>
+            {/* Offsets skip the sidebar and the page header, starting at the stat cards. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={teraSrc}
+              width={1250}
+              height={781}
+              style={{ width: 1250, height: 781, marginLeft: -250, marginTop: -175 }}
+              alt=""
+            />
+          </div>
         </div>
       </div>
     ),
