@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { useLang } from './LangContext';
 import { delay } from './useReveal';
 import { CheckIcon, ChevronIcon, ClockIcon, GlobeIcon, LogoMark, VideoIcon } from './Icons';
@@ -26,6 +26,8 @@ function upcomingWeekdays(count: number): Date[] {
   return out;
 }
 
+const emptySubscribe = () => () => {};
+
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'ok'; msg: string } | { kind: 'error'; msg: string };
 
 export default function Booking({ email }: { email: string }) {
@@ -33,9 +35,14 @@ export default function Booking({ email }: { email: string }) {
   const locale = lang === 'id' ? 'id-ID' : 'en-US';
 
   // Dates depend on "today", so compute them only in the browser to avoid hydration mismatches.
-  const [days, setDays] = useState<Date[]>([]);
-  const [selected, setSelected] = useState<string>('');
-  const [view, setView] = useState<{ y: number; m: number } | null>(null);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const days = useMemo(() => (mounted ? upcomingWeekdays(OPEN_DAYS) : []), [mounted]);
+  const [pickedDate, setPickedDate] = useState<string>('');
+  const [pickedView, setPickedView] = useState<{ y: number; m: number } | null>(null);
   const [slot, setSlot] = useState(BOOKING_SLOTS[1]);
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
@@ -44,12 +51,13 @@ export default function Booking({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const list = upcomingWeekdays(OPEN_DAYS);
-    setDays(list);
-    setSelected(ymd(list[0]));
-    setView({ y: list[0].getFullYear(), m: list[0].getMonth() });
-  }, []);
+  const selected = pickedDate || (days[0] ? ymd(days[0]) : '');
+  const view = useMemo(
+    () => pickedView ?? (days[0] ? { y: days[0].getFullYear(), m: days[0].getMonth() } : null),
+    [pickedView, days]
+  );
+  const setSelected = setPickedDate;
+  const setView = setPickedView;
 
   const available = useMemo(() => new Set(days.map(ymd)), [days]);
   const months = useMemo(

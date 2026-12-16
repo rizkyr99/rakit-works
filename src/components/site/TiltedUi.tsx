@@ -35,7 +35,7 @@ export default function TiltedUi({
             alt={image.alt}
             fill
             sizes={lg ? '360px' : '240px'}
-            priority={lg}
+            preload={lg}
             className="object-cover object-top"
           />
         </div>
@@ -61,7 +61,7 @@ export default function TiltedUi({
         width={image.width}
         height={image.height}
         sizes={sizes}
-        priority={lg}
+        preload={lg}
         className="block h-auto w-full object-cover object-left-top"
       />
     </div>

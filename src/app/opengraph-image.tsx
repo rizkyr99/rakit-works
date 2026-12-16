@@ -107,10 +107,8 @@ export default async function OgImage() {
             <div style={{ width: 11, height: 11, borderRadius: 99, background: '#C0C2C4' }} />
             <div style={{ width: 11, height: 11, borderRadius: 99, background: '#C0C2C4' }} />
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <div style={{ display: 'flex', overflow: 'hidden', flex: 1 }}>
             {/* Offsets skip the sidebar and the page header, starting at the stat cards. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={teraSrc}
               width={1250}

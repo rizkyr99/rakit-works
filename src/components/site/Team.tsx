@@ -18,7 +18,7 @@ function initialsOf(p: TeamProfile) {
 }
 
 /** Large portrait at the top of each card; a soft initials tile until a photo is added. */
-function Portrait({ p, badge, priority = false }: { p: TeamProfile; badge: string; priority?: boolean }) {
+function Portrait({ p, badge, preload = false }: { p: TeamProfile; badge: string; preload?: boolean }) {
   return (
     <div className="relative aspect-[4/5] overflow-hidden bg-cal-200">
       {p.photo ? (
@@ -26,7 +26,7 @@ function Portrait({ p, badge, priority = false }: { p: TeamProfile; badge: strin
           src={p.photo.src}
           alt={p.photo.alt}
           fill
-          priority={priority}
+          preload={preload}
           sizes="(min-width: 768px) 360px, 100vw"
           style={{ objectPosition: p.photo.position }}
           className="cal-img-zoom object-cover grayscale-[35%] transition-[filter] duration-500 group-hover:grayscale-0"
