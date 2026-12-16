@@ -38,7 +38,7 @@ type RawMember = {
   name: string;
   icon?: TeamProfile['icon'];
   avatar?: string;
-  photo?: { alt?: string; url?: string; hotspot?: { x?: number; y?: number } } | null;
+  photo?: RawPhoto | null;
   tab?: LS;
   badge?: LS;
   cardRole?: LS;
@@ -69,7 +69,10 @@ const QUERY = groq`{
     "photo": select(defined(photo.asset) => {
       "alt": photo.alt,
       "url": photo.asset->url,
-      "hotspot": photo.hotspot
+      "width": photo.asset->metadata.dimensions.width,
+      "height": photo.asset->metadata.dimensions.height,
+      "hotspot": photo.hotspot,
+      "crop": photo.crop
     }), badge, cardRole, role, cardBio, tags, loc, links, about, focus, work, principle
   }
 }`;
@@ -125,18 +128,51 @@ function toCase(raw: RawCase): CaseStudy {
   };
 }
 
+type RawPhoto = {
+  alt?: string;
+  url?: string;
+  width?: number;
+  height?: number;
+  hotspot?: { x?: number; y?: number } | null;
+  /** Fractions cut from each side, set with the crop tool in the Studio. */
+  crop?: { top?: number; bottom?: number; left?: number; right?: number } | null;
+};
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/** Applies the Studio crop (Sanity `rect` param) and maps the hotspot into the cropped area. */
+function toPhoto(p: RawPhoto, name: string): NonNullable<TeamProfile['photo']> {
+  const w = p.width ?? 0;
+  const h = p.height ?? 0;
+  const c = { top: p.crop?.top ?? 0, bottom: p.crop?.bottom ?? 0, left: p.crop?.left ?? 0, right: p.crop?.right ?? 0 };
+  const cw = 1 - c.left - c.right;
+  const ch = 1 - c.top - c.bottom;
+  const cropped = w > 0 && h > 0 && cw > 0 && ch > 0 && (cw < 1 || ch < 1);
+
+  const params = new URLSearchParams({ w: '900', auto: 'format' });
+  if (cropped) {
+    params.set('rect', [c.left * w, c.top * h, cw * w, ch * h].map((n) => Math.round(n)).join(','));
+  }
+
+  // Hotspot is stored relative to the full image; re-express it inside the crop.
+  const hx = p.hotspot?.x ?? 0.5;
+  const hy = p.hotspot?.y ?? 0.3;
+  const x = cropped ? clamp01((hx - c.left) / cw) : hx;
+  const y = cropped ? clamp01((hy - c.top) / ch) : hy;
+
+  return {
+    src: `${p.url}?${params.toString()}`,
+    alt: p.alt || name,
+    position: `${Math.round(x * 100)}% ${Math.round(y * 100)}%`,
+  };
+}
+
 function toMember(raw: RawMember): TeamProfile {
   const links = (raw.links ?? []).filter((l): l is { label: string; url: string } => Boolean(l.label && l.url));
   return {
     avatar: raw.avatar || initials(raw.name),
     icon: raw.icon ?? 'avatar',
-    photo: raw.photo?.url
-      ? {
-          src: `${raw.photo.url}?w=900&auto=format`,
-          alt: raw.photo.alt || raw.name,
-          position: `${Math.round((raw.photo.hotspot?.x ?? 0.5) * 100)}% ${Math.round((raw.photo.hotspot?.y ?? 0.3) * 100)}%`,
-        }
-      : undefined,
+    photo: raw.photo?.url ? toPhoto(raw.photo, raw.name) : undefined,
     tab: raw.tab?.id || raw.tab?.en ? str(raw.tab) : { en: raw.name.split(' ')[0], id: raw.name.split(' ')[0] },
     badge: str(raw.badge ?? null),
     name: { en: raw.name, id: raw.name },
